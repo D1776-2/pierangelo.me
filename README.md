@@ -15,11 +15,11 @@ Build di produzione statica:
 pnpm build
 ```
 
-## Deploy su Cloudflare Pages
+## Deploy su Cloudflare Workers Static Assets
 
-- **Framework preset:** Astro
-- **Build command:** `pnpm build`
-- **Build output directory:** `dist`
+- **Build command:** `pnpm run build`
+- **Deploy command:** `npx wrangler deploy`
+- **Configurazione:** `wrangler.jsonc` (serve `./dist` con `404-page`, `public/_headers` e observability)
 - **Node version:** `22` (da `.node-version`)
 
 ## Governance Riservatezza & Media
