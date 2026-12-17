@@ -1,0 +1,15 @@
+# dependencies
+node_modules/
+
+# build output
+dist/
+.astro/
+
+# env & local
+.env
+.env.*
+!.env.example
+.DS_Store
+
+# raw unreviewed media staging (never commit unreviewed assets)
+_intake/

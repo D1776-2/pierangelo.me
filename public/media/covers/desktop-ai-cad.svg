@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 750" fill="none">
+  <rect width="1200" height="750" fill="#131222"/>
+  <defs>
+    <radialGradient id="glowAi" cx="48%" cy="46%" r="50%">
+      <stop offset="0%" stop-color="#A855F7" stop-opacity="0.30"/>
+      <stop offset="100%" stop-color="#131222" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <rect width="1200" height="750" fill="url(#glowAi)"/>
+  <!-- Left: Segmentation silhouette + axis symmetry -->
+  <rect x="96" y="128" width="470" height="494" rx="22" fill="#1B1931" stroke="#C084FC" stroke-opacity="0.38"/>
+  <text x="132" y="176" fill="#D8B4FE" font-family="monospace" font-size="14">ONNX CPU // EFFICIENTSAM-TI v1.3.3</text>
+  <line x1="331" y1="215" x2="331" y2="545" stroke="#A855F7" stroke-width="2" stroke-dasharray="7 6"/>
+  <path d="M 275 245 L 387 245 L 387 325 L 360 355 L 360 515 L 302 515 L 302 355 L 275 325 Z" fill="#A855F7" fill-opacity="0.18" stroke="#E9D5FF" stroke-width="2.5"/>
+  <text x="132" y="586" fill="#94A3B8" font-family="monospace" font-size="14">DXF VERTICES: 296 → 112 (-62%)</text>
+
+  <!-- Right: STEP pocket depth extraction -->
+  <rect x="634" y="128" width="470" height="494" rx="22" fill="#152130" stroke="#38BDF8" stroke-opacity="0.38"/>
+  <text x="670" y="176" fill="#7DD3FC" font-family="monospace" font-size="14">OPEN CASCADE 7.9.3 // STEP DEPTHS</text>
+  <rect x="694" y="230" width="350" height="230" rx="14" fill="#0EA5E9" fill-opacity="0.1" stroke="#38BDF8" stroke-width="2"/>
+  <rect x="734" y="268" width="120" height="154" rx="8" fill="#38BDF8" fill-opacity="0.18" stroke="#BAE6FD" stroke-width="2"/>
+  <circle cx="945" cy="345" r="46" fill="#38BDF8" fill-opacity="0.18" stroke="#BAE6FD" stroke-width="2"/>
+  <text x="748" y="350" fill="#F8FAFC" font-family="monospace" font-size="14">Z: -24.0 mm</text>
+  <text x="908" y="350" fill="#F8FAFC" font-family="monospace" font-size="14">THRU</text>
+  <text x="670" y="528" fill="#F8FAFC" font-family="system-ui, sans-serif" font-size="22" font-weight="600">259 DXF · Tol. 0.001 mm</text>
+  <text x="670" y="562" fill="#94A3B8" font-family="monospace" font-size="14">SYNC EXPORT: DXF 1:1 + STEP + A4 PDF</text>
+</svg>

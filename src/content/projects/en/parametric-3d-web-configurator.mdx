@@ -1,0 +1,109 @@
+---
+title: 'Parametric 3D Web Configurator & AI-Assisted CPQ'
+subtitle: 'Client-side CPQ platform (iterated through v64) for configuring modular industrial structures with in-browser STEP BREP export, responsive Manuals module, Reserved Area, and AI-guided design.'
+summary: 'End-to-end design and continuous evolution (v64) of a parametric 3D web configurator in native JavaScript and custom WebGL, validated across 94 variants and 382 configurations with v63 security audit and AES-256-GCM encrypted pricing.'
+locale: 'en'
+slug: 'parametric-3d-web-configurator'
+translationSlug: 'configuratore-web-3d-parametrico'
+order: 1
+featured: true
+pillars: ['martech', 'automation']
+role: 'Product Architect & Full-Stack Developer (in-house)'
+context: 'B2B Manufacturing · Pre-Sales & CPQ Automation'
+period: '2025 – 2026'
+status: 'v64 Live'
+confidentialityLevel: 'sanitized'
+coverImage: '/media/covers/configurator-3d.svg'
+coverAlt: 'Architectural diagram of the v64 parametric 3D web configurator featuring WebGL rendering, STEP BREP export, Manuals module, and encrypted pricing'
+mediaTypes: ['Architecture', 'Video Slot', 'KPIs']
+metrics:
+  - value: 'v64'
+    label: 'Live production release'
+    note: 'Includes responsive Manuals module & v63 security audit'
+  - value: '94'
+    label: 'Parametric variants handled'
+    note: 'Full modular catalog coverage'
+  - value: '382'
+    label: 'Validated configurations'
+    note: '194 cross-reopen cycles + FreeCAD STEP solid checks'
+  - value: 'AES-256'
+    label: 'Web Crypto encrypted pricing'
+    note: 'Reserved Area & authenticated JS Worker'
+stack:
+  - 'WebGL'
+  - 'STEP BREP'
+  - 'AES-256-GCM'
+  - 'FreeCAD / VTK'
+  - 'Design System & AGENTS.md'
+---
+
+## Context & Business Challenge
+
+In industrial B2B, configuring custom modular structures often creates slow back-and-forth cycles between sales, engineering, and buyers: delayed quotes, BOM mismatches, and reliance on desktop CAD seats even for early pre-sales proposals.
+
+The goal was to build and continuously evolve (through **v64**) a **lightweight, browser-native platform requiring zero desktop CAD licenses**, covering parametric 3D configuration, technical manuals, a secured reserved area, and complete technical-commercial exports.
+
+## Solution Architecture
+
+<ArchitectureFlow
+  title="Client-Side CPQ, 3D Engineering & Manuals Module (v64)"
+  subtitle="Rendering, geometric validation, responsive Manuals module, and encrypted pricing orchestrated cleanly without server bottlenecks."
+  nodes={[
+    {
+      step: '01',
+      title: 'Parametric Input & Browser AI',
+      layer: 'UX / AI',
+      detail: 'Guided configuration across 94 modular variants with deterministic geometric constraints and browser LanguageModel assistance.',
+      output: 'Validated configuration state',
+    },
+    {
+      step: '02',
+      title: 'Custom WebGL Renderer',
+      layer: '3D Engine',
+      detail: 'Interactive native JavaScript 3D engine with Canvas 2D fallback for resource-constrained target devices.',
+      output: 'Real-time 60fps preview',
+    },
+    {
+      step: '03',
+      title: 'Reserved Area & Web Crypto',
+      layer: 'Security',
+      detail: 'Commercial pricing protected via AES-256-GCM authenticated encryption, JS Worker backend, and documented v63 security checks.',
+      output: 'Controlled pricing access',
+    },
+    {
+      step: '04',
+      title: 'STEP/PDF Export & Manuals',
+      layer: 'Output',
+      detail: 'In-browser generation of 3D STEP BREP solids, CSV BOMs, PDF quotes, plus a responsive desktop/mobile Manuals module.',
+      output: 'STEP + CSV + PDF + Manuals',
+    },
+  ]}
+/>
+
+## Interactive Demo & Media
+
+<VideoDemo
+  title="3D configuration workflow (v64), Manuals module, and STEP/PDF export"
+  poster="/media/covers/configurator-3d.svg"
+  chapters={['Module selection', 'AI guidance', 'Manuals module', 'STEP & PDF export']}
+  placeholderNote="Ready for the sanitized screen recording (excluding real pricing or internal branding) after reviewing raw clips in _intake/."
+  caption="Prepared slot for self-hosted MP4/WebM video on Cloudflare R2 with native browser controls and lightbox expansion."
+/>
+
+## Verification, Security & Continuity
+
+To prevent regressions across continuous releases through **v64**, an automated verification suite built on **Node.js, jsdom, and FreeCAD** validates every milestone:
+
+- **382 configurations** automatically generated and checked against structural constraints across **94 variants**;
+- **194 save/reopen cross-checks** ensuring state consistency across shared sessions;
+- **Exported STEP solid validation** inside FreeCAD confirming immediate usability for mechanical engineering teams;
+- **Documented security audit (v63)** covering the Reserved Area plus desktop/mobile QA of the integrated Manuals module aligned with the corporate design system.
+
+<DeepDive title="Engineering deep dive: architectural trade-offs">
+  <p>
+    Building a <strong>custom WebGL renderer in native JavaScript</strong> (with a Canvas 2D fallback) instead of relying on heavy generic 3D stacks kept bundle size lean and guaranteed 1:1 fidelity between the visual viewport and the client-side STEP BREP exporter.
+  </p>
+  <p>
+    Pairing <strong>AES-256-GCM</strong> via Web Crypto with a JS Worker backend separates static application delivery from authenticated pricing and manual access, safeguarding sensitive commercial tables in distributed environments.
+  </p>
+</DeepDive>

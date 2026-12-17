@@ -1,0 +1,109 @@
+---
+title: 'Configuratore Web 3D Parametrico & AI-Assisted'
+subtitle: 'Piattaforma CPQ lato client (evoluta fino alla v64) per configurare strutture industriali modulari con export CAD STEP BREP, modulo Manuali responsive, Area Riservata e progettazione guidata AI.'
+summary: 'Progettazione, sviluppo ed evoluzione continua (v64) di un configuratore web 3D in JavaScript nativo e WebGL custom, validato su 94 varianti e 382 configurazioni con audit di sicurezza (v63) e listini cifrati AES-256-GCM.'
+locale: 'it'
+slug: 'configuratore-web-3d-parametrico'
+translationSlug: 'parametric-3d-web-configurator'
+order: 1
+featured: true
+pillars: ['martech', 'automation']
+role: 'Product Architect & Full-Stack Developer (in-house)'
+context: 'Manifatturiero B2B · Pre-Sales & CPQ Automation'
+period: '2025 – 2026'
+status: 'v64 Pubblicata'
+confidentialityLevel: 'sanitized'
+coverImage: '/media/covers/configurator-3d.svg'
+coverAlt: 'Schema architetturale del configuratore web 3D parametrico v64 con motore WebGL, export STEP BREP, modulo Manuali e cifratura listini'
+mediaTypes: ['Architettura', 'Slot Video', 'KPI']
+metrics:
+  - value: 'v64'
+    label: 'Release pubblicata online'
+    note: 'Con modulo Manuali responsive e audit sicurezza v63'
+  - value: '94'
+    label: 'Varianti parametriche gestite'
+    note: 'Copertura completa del sistema modulare'
+  - value: '382'
+    label: 'Configurazioni collaudate'
+    note: '194 riaperture incrociate + solidi STEP in FreeCAD'
+  - value: 'AES-256'
+    label: 'Listini cifrati Web Crypto'
+    note: 'Area riservata e Worker JS autenticato'
+stack:
+  - 'WebGL'
+  - 'STEP BREP'
+  - 'AES-256-GCM'
+  - 'FreeCAD / VTK'
+  - 'Design System & AGENTS.md'
+---
+
+## Contesto & Sfida aziendale
+
+Nel B2B industriale, configurare strutture modulari su misura richiede spesso lunghi passaggi manuali tra forza vendita, ufficio tecnico e cliente: preventivi lenti, errori in distinta base e dipendenza da software CAD desktop anche per proposte preliminari.
+
+L'obiettivo del progetto è stato costruire ed evolvere in modo continuo (fino alla **v64**) una **piattaforma web leggera, indipendente da licenze CAD desktop**, capace di coprire l'intero ciclo: configurazione parametrica 3D, consultazione manuali, area riservata ed export tecnico-commerciale completo.
+
+## Architettura della soluzione
+
+<ArchitectureFlow
+  title="Pipeline Client-Side CPQ, 3D Engineering & Modulo Manuali (v64)"
+  subtitle="Rendering, validazione geometrica, modulo Manuali responsive e protezione listini orchestrati senza colli di bottiglia server."
+  nodes={[
+    {
+      step: '01',
+      title: 'Input Parametrico & Browser AI',
+      layer: 'UX / AI',
+      detail: 'Selezione guidata delle 94 varianti con vincoli geometrici deterministici e supporto LanguageModel nel browser.',
+      output: 'Stato configurazione validato',
+    },
+    {
+      step: '02',
+      title: 'Renderer WebGL Custom',
+      layer: '3D Engine',
+      detail: 'Visualizzazione interattiva in JavaScript nativo con fallback Canvas 2D per dispositivi con risorse grafiche limitate.',
+      output: 'Preview real-time 60fps',
+    },
+    {
+      step: '03',
+      title: 'Area Riservata & Web Crypto',
+      layer: 'Security',
+      detail: 'Listini protetti lato client con cifratura AES-256-GCM, backend Worker JS e verifiche di sicurezza documentate su v63.',
+      output: 'Accesso controllato ai listini',
+    },
+    {
+      step: '04',
+      title: 'Export STEP/PDF & Manuali',
+      layer: 'Output',
+      detail: 'Generazione in-browser di solidi STEP BREP, distinte CSV, offerte PDF e modulo Manuali responsive desktop/mobile.',
+      output: 'STEP + CSV + PDF + Manuali',
+    },
+  ]}
+/>
+
+## Demo Interattiva & Media
+
+<VideoDemo
+  title="Workflow di configurazione 3D (v64), modulo Manuali ed export STEP/PDF"
+  poster="/media/covers/configurator-3d.svg"
+  chapters={['Scelta moduli', 'Assistenza AI', 'Modulo Manuali', 'Export STEP & PDF']}
+  placeholderNote="Qui inseriremo la registrazione video sanitizzata (senza listini reali o loghi interni) appena completata la revisione dei materiali in _intake/."
+  caption="Spazio predisposto per video MP4/WebM self-hosted su Cloudflare R2 con controlli nativi e apertura in lightbox."
+/>
+
+## Collaudo, Sicurezza & Continuità
+
+Per evitare regressioni lungo l'evoluzione iterativa fino alla **v64**, è stata costruita una suite di verifica automatizzata basata su **Node.js, jsdom e FreeCAD**:
+
+- **382 configurazioni** generate e verificate automaticamente rispetto ai vincoli strutturali su **94 varianti**;
+- **194 cicli di salvataggio e riapertura incrociata** per garantire integrità dei progetti condivisi;
+- **Validazione dei solidi STEP esportati** direttamente in FreeCAD per assicurare piena usabilità in ufficio tecnico;
+- **Audit di sicurezza documentato (v63)** sull'Area Riservata e **collaudo desktop/mobile** del nuovo modulo Manuali allineato al design system aziendale.
+
+<DeepDive title="Approfondimento tecnico: scelte architetturali e compromessi">
+  <p>
+    La scelta di un <strong>renderer WebGL custom in JavaScript nativo</strong> (con fallback Canvas 2D) al posto di framework 3D generici pesanti ha permesso di mantenere pieno controllo sul bundle size, sulle geometrie parametriche ripetibili e sulla corrispondenza 1:1 tra rappresentazione visuale ed esportatore STEP BREP.
+  </p>
+  <p>
+    La cifratura <strong>AES-256-GCM</strong> via Web Crypto API e il backend Worker JS separano la distribuzione statica dell'applicazione dall'accesso autenticato ai listini e all'archivio Manuali, proteggendo i dati commerciali sensibili anche in contesti distribuiti.
+  </p>
+</DeepDive>

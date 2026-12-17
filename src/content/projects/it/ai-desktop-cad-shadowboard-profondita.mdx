@@ -1,0 +1,116 @@
+---
+title: 'App Desktop AI Offline per Inserti Shadowboard & Profondità STEP'
+subtitle: 'Due applicativi Windows standalone in Python, PySide6, Open CASCADE e EfficientSAM-Ti su ONNX Runtime (CPU locale) per automatizzare sagomatura, nesting ed estrazione quote di fresatura.'
+summary: 'Sviluppo ed evoluzione (v1.3.3) di software desktop CAD/CAM offline: segmentazione AI locale da foto/scansioni 3D con -62% vertici DXF su asse (da 296 a 112), libreria 259 sagome DXF ed estrazione profondità STEP a tolleranza 0,001 mm.'
+locale: 'it'
+slug: 'ai-desktop-cad-shadowboard-profondita'
+translationSlug: 'desktop-ai-cad-shadowboard-depths'
+order: 4
+featured: true
+pillars: ['automation']
+role: 'Industrial Software & Applied AI Developer (in-house)'
+context: 'R&D Digitale · CAD/CAM & Computer Vision Offline'
+period: '2026'
+status: 'v1.3.3 Collaudata'
+confidentialityLevel: 'sanitized'
+coverImage: '/media/covers/desktop-ai-cad.svg'
+coverAlt: 'Schema concettuale della segmentazione AI offline su asse simmetrico (-62% vertici DXF) e dell’estrazione profondità di fresatura da STEP con Open CASCADE'
+mediaTypes: ['Architettura', 'Confronto', 'Slot Video']
+metrics:
+  - value: '-62%'
+    label: 'Vertici DXF ottimizzati'
+    note: 'Da 296 a 112 su utensile campione (gioco ≥ 1,03 mm)'
+  - value: '259'
+    label: 'Sagome DXF in libreria'
+    note: 'Applicazione offline + 81 PDF catalogo integrati'
+  - value: '0,001 mm'
+    label: 'Tolleranza contorni STEP'
+    note: 'Estrazione tasche, gradini e fori passanti'
+  - value: '100%'
+    label: 'AI Locale su CPU (ONNX)'
+    note: 'EfficientSAM-Ti offline senza invio dati cloud'
+stack:
+  - 'Python / PySide6'
+  - 'EfficientSAM-Ti (ONNX)'
+  - 'Open CASCADE (OCP)'
+---
+
+## Contesto: digitalizzare il rilievo utensili e la preparazione CAM
+
+Progettare inserti sagomati (shadowboard) a partire da rilievi fotografici o scansioni 3D, e ricavare poi le profondità di fresatura dai modelli STEP per gli operatori in officina, comporta normalmente ore di ricalco manuale in CAD e profili DXF frammentati da ripulire prima del CAM.
+
+Ho sviluppato **due applicazioni Windows standalone completamente offline** (distribuite con PyInstaller), pensate per lavorare direttamente sulle workstation tecniche e in reparto senza dipendenze cloud.
+
+## Architettura dei Due Tool Desktop
+
+<ArchitectureFlow
+  title="Dalla Foto / Scansione 3D al DXF CAM e alle Schede Operatore"
+  subtitle="Computer vision locale su CPU (ONNX Runtime) abbinata al kernel geometrico Open CASCADE 7.9.3 per output pronti per la produzione."
+  nodes={[
+    {
+      step: '01',
+      title: 'Acquisizione & AI Locale',
+      layer: 'OpenCV / ONNX',
+      detail: 'Segmentazione di foto calibrate e rilievi STL tramite EfficientSAM-Ti eseguito offline su CPU senza upload esterni.',
+      output: 'Maschera utensile pulita',
+    },
+    {
+      step: '02',
+      title: 'Ricostruzione su Asse (v1.3.3)',
+      layer: 'Shapely / ezdxf',
+      detail: 'Tracciamento asse (Simmetrica / Contorno su asse), gestione lacune entro 1 mm e riduzione drastica dei vertici DXF.',
+      output: '296 → 112 vertici (-62%)',
+    },
+    {
+      step: '03',
+      title: 'Nesting & Libreria Offline',
+      layer: 'PySide6 Qt',
+      detail: 'Composizione dell’inserto attingendo a 259 sagome DXF verificate e 81 PDF di catalogo integrati.',
+      output: 'DXF chiuso in mm + STEP',
+    },
+    {
+      step: '04',
+      title: 'Estrazione Profondità STEP',
+      layer: 'Open CASCADE',
+      detail: 'Rilevamento automatico di tasche, gradini e fori passanti da STEP con riparazione contorni tangenti (0,001 mm).',
+      output: 'DXF 1:1 + Scheda PDF A4',
+    },
+  ]}
+/>
+
+## Ottimizzazione Geometrica & Output Produzione
+
+<CompareView
+  title="Risultati misurati su casi reali sanitizzati"
+  left={{
+    label: 'Progettazione Inserti AI (v1.3.3)',
+    badge: '-62% VERTICI',
+    points: [
+      'Riduzione vertici DXF da 296 a 112 (-62%) su utensile industriale campione con ricostruzione su asse.',
+      'Mantenimento del gioco minimo funzionale di 1,03 mm verificato su più utensili.',
+      'Export sincrono in DXF chiuso (mm), STEP e scheda PDF riepilogativa.',
+    ],
+  }}
+  right={{
+    label: 'Estrazione Profondità da STEP',
+    badge: 'TOL. 0,001 MM',
+    points: [
+      'Identificazione automatica di quote Z di tasche, gradini e fori passanti tramite Open CASCADE 7.9.3.',
+      'Riparazione automatica di contorni tangenti per tracciati CAM puliti.',
+      'Generazione sincrona di DXF 1:1 e schede tecniche A4 pronte per gli operatori di macchina.',
+    ],
+  }}
+/>
+
+<VideoDemo
+  title="Segmentazione offline ONNX, ricostruzione su asse ed export DXF/STEP"
+  poster="/media/covers/desktop-ai-cad.svg"
+  chapters={['Foto calibrata', 'Segmentazione ONNX', 'Semplificazione asse', 'Export CAM & PDF']}
+  placeholderNote="Slot pronto per una clip dimostrativa su sagoma generica (esclusi cataloghi clienti o disegni proprietari)."
+/>
+
+<DeepDive title="Perché eseguire EfficientSAM-Ti in locale via ONNX Runtime">
+  <p>
+    Portare la segmentazione AI su <strong>ONNX Runtime in locale (CPU)</strong> garantisce tempi prevedibili anche su PC di reparto privi di GPU dedicata, azzera i costi API ricorrenti e mantiene foto e geometrie industriali al 100% dentro il perimetro aziendale.
+  </p>
+</DeepDive>

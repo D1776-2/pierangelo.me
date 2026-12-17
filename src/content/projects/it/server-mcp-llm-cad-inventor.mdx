@@ -1,0 +1,93 @@
+---
+title: 'Server MCP Custom per Integrazione LLM & Autodesk Inventor'
+subtitle: 'Bridge sicuro in C#/.NET (JSON-RPC 2.0) che collega ChatGPT e Codex alle API COM di Autodesk Inventor per generazione e modifica parametrica di parti e assiemi 3D via prompt.'
+summary: 'Sviluppo di un server MCP custom su Windows x64 per orchestrare creazione, modifica parametrica e verifica geometrica di file CAD nativi .ipt e .iam tramite modelli LLM.'
+locale: 'it'
+slug: 'server-mcp-llm-cad-inventor'
+translationSlug: 'mcp-server-llm-cad-inventor'
+order: 2
+featured: true
+pillars: ['automation']
+role: 'Solutions Architect & Software Developer (in-house)'
+context: 'R&D Digitale · AI & CAD Automation'
+period: '2026'
+status: 'v1.0.0 Collaudata'
+confidentialityLevel: 'architecture-only'
+coverImage: '/media/covers/mcp-inventor.svg'
+coverAlt: 'Diagramma del bridge MCP in C#/.NET tra client LLM e API COM di Autodesk Inventor'
+mediaTypes: ['Architettura', 'Slot Video', 'Metriche']
+metrics:
+  - value: '48'
+    label: 'Verifiche superate'
+    note: '28 test locali + 20 test remoti via tunnel'
+  - value: '13'
+    label: 'Modelli CAD gestiti'
+    note: 'Parti native .ipt e assiemi .iam'
+  - value: 'JSON-RPC'
+    label: 'Protocollo MCP 2.0'
+    note: 'Comunicazione tipizzata su stdio e tunnel'
+stack:
+  - 'MCP (JSON-RPC 2.0)'
+  - 'C# / .NET'
+  - 'Autodesk Inventor API'
+---
+
+## Contesto & Obiettivo
+
+I modelli linguistici generalisti eccellono nel ragionamento strutturato, ma operano normalmente scollegati dagli strumenti CAD desktop dell'ufficio tecnico. L'obiettivo era verificare in modo rigoroso e sicuro la possibilità di **collegare direttamente un agente LLM ad Autodesk Inventor** tramite un layer deterministico, controllato e auditabile.
+
+## Architettura del Bridge MCP
+
+<ArchitectureFlow
+  title="Orchestrazione sicura Prompt → MCP Server → Autodesk Inventor"
+  subtitle="Ogni operazione geometrica viene esposta come tool tipizzato con gestione credenziali locale DPAPI e verifica automatica post-esecuzione."
+  nodes={[
+    {
+      step: '01',
+      title: 'Client LLM (ChatGPT / Codex)',
+      layer: 'AI Layer',
+      detail: 'Riceve richieste in linguaggio naturale e invoca i tool MCP dichiarati con parametri strutturati.',
+      output: 'Chiamata JSON-RPC 2.0',
+    },
+    {
+      step: '02',
+      title: 'Secure Tunnel & Auth',
+      layer: 'Transport',
+      detail: 'Esposizione controllata tramite tunnel cifrato (cloudflared) e interfaccia WinForms con credenziali protette DPAPI.',
+      output: 'Sessione autenticata',
+    },
+    {
+      step: '03',
+      title: 'MCP Server C# / .NET',
+      layer: 'Adapter',
+      detail: 'Traduce i comandi JSON-RPC in operazioni deterministiche verso Autodesk.Inventor.Interop su Windows x64.',
+      output: 'Esecuzione API COM',
+    },
+    {
+      step: '04',
+      title: 'Rilettura & Verifica CAD',
+      layer: 'QA Loop',
+      detail: 'Creazione/modifica di file nativi .ipt/.iam seguita da rilettura geometrica automatica per confermare la coerenza del risultato.',
+      output: 'Report parametri verificati',
+    },
+  ]}
+/>
+
+## Evidenze & Video Demo
+
+<VideoDemo
+  title="Generazione e modifica parametrica di un assieme dimostrativo via prompt"
+  poster="/media/covers/mcp-inventor.svg"
+  chapters={['Connessione MCP', 'Prompt parametrico', 'Creazione .ipt/.iam', 'Verifica geometrica']}
+  placeholderNote="Slot pronto per una clip demo su modello geometrico generico (privo di codici, disegni o endpoint interni)."
+  caption="Le verifiche includono 28 test locali diretti su stdio e 20 test remoti attraverso tunnel sicuro."
+/>
+
+<DeepDive title="Dettagli di sicurezza e governance">
+  <p>
+    Il server espone esclusivamente operazioni esplicitamente whitelisted (lettura parametri, creazione/aggiornamento controllato e verifica geometrica) evitando l'esecuzione arbitraria di script non verificati.
+  </p>
+  <p>
+    Le credenziali di sessione lato workstation Windows sono gestite tramite <strong>DPAPI</strong>, mentre l'interfaccia WinForms consente all'operatore di avviare, monitorare o interrompere il bridge in qualsiasi momento.
+  </p>
+</DeepDive>

@@ -1,0 +1,170 @@
+---
+interface Props {
+  title: string;
+  src?: string;
+  webmSrc?: string;
+  poster?: string;
+  caption?: string;
+  duration?: string;
+  autoplayLoop?: boolean;
+  chapters?: string[];
+  placeholderNote?: string;
+}
+
+const {
+  title,
+  src,
+  webmSrc,
+  poster,
+  caption,
+  duration,
+  autoplayLoop = false,
+  chapters = [],
+  placeholderNote,
+} = Astro.props;
+
+const isEn = Astro.url.pathname.startsWith('/en/');
+const slotBadge = isEn ? 'VIDEO SLOT READY // MP4 · WEBM · R2' : 'SLOT VIDEO PRONTO // MP4 · WEBM · R2';
+const defaultPlaceholder = isEn
+  ? 'Demo clip undergoing confidentiality review and web optimization.'
+  : 'Clip dimostrativa in fase di revisione riservatezza e compressione web.';
+---
+
+<figure class="video-demo editorial-card">
+  <div class="video-demo__head">
+    <div style="display: flex; align-items: center; gap: 0.55rem; flex-wrap: wrap;">
+      <span class="pill-tag">VIDEO DEMO</span>
+      <strong style="font-size: var(--text-sm);">{title}</strong>
+    </div>
+    <div style="display: flex; align-items: center; gap: 0.5rem;">
+      {duration && <span class="mono muted" style="font-size: var(--text-xs);">{duration}</span>}
+      {src && (
+        <button
+          type="button"
+          class="glass-control"
+          style="padding: 0.3rem 0.65rem; font-size: var(--text-xs);"
+          data-lightbox-src={src}
+          data-lightbox-kind="video"
+          data-lightbox-title={title}
+          data-lightbox-caption={caption ?? ''}
+        >
+          Lightbox
+        </button>
+      )}
+    </div>
+  </div>
+
+  <div class="video-demo__stage">
+    {src ? (
+      <video
+        width="1280"
+        height="720"
+        poster={poster}
+        controls={!autoplayLoop}
+        autoplay={autoplayLoop}
+        loop={autoplayLoop}
+        muted={autoplayLoop}
+        playsinline
+        preload="metadata"
+      >
+        {webmSrc && <source src={webmSrc} type="video/webm" />}
+        <source src={src} type="video/mp4" />
+      </video>
+    ) : (
+      <div class="video-demo__placeholder">
+        {poster && <img src={poster} alt={title} class="video-demo__poster" loading="lazy" />}
+        <div class="video-demo__overlay glass-panel">
+          <span class="mono" style="font-size: var(--text-xs); color: var(--color-accent);">{slotBadge}</span>
+          <p style="font-size: var(--text-sm); color: var(--color-ink); font-weight: 550;">
+            {placeholderNote ?? defaultPlaceholder}
+          </p>
+        </div>
+      </div>
+    )}
+  </div>
+
+  {chapters.length > 0 && (
+    <div class="video-demo__chapters">
+      {chapters.map((ch, idx) => (
+        <span class="pill-tag">
+          <span class="mono" style="color: var(--color-accent);">{String(idx + 1).padStart(2, '0')}</span>
+          {ch}
+        </span>
+      ))}
+    </div>
+  )}
+
+  {caption && <figcaption class="video-demo__caption">{caption}</figcaption>}
+</figure>
+
+<style>
+  .video-demo {
+    margin-block: var(--space-8);
+    padding: var(--space-4);
+    display: grid;
+    gap: var(--space-4);
+  }
+
+  .video-demo__head {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--space-3);
+  }
+
+  .video-demo__stage {
+    position: relative;
+    aspect-ratio: 16 / 9;
+    border-radius: var(--radius-md);
+    overflow: hidden;
+    border: 1px solid var(--color-border);
+    background: var(--color-surface-subtle);
+  }
+
+  .video-demo__stage video {
+    inline-size: 100%;
+    block-size: 100%;
+    object-fit: cover;
+  }
+
+  .video-demo__placeholder {
+    position: relative;
+    inline-size: 100%;
+    block-size: 100%;
+    display: grid;
+    place-items: center;
+    padding: var(--space-5);
+  }
+
+  .video-demo__poster {
+    position: absolute;
+    inset: 0;
+    inline-size: 100%;
+    block-size: 100%;
+    object-fit: cover;
+    opacity: 0.4;
+  }
+
+  .video-demo__overlay {
+    position: relative;
+    z-index: 1;
+    max-inline-size: 32rem;
+    padding: var(--space-5);
+    text-align: center;
+    display: grid;
+    gap: 0.45rem;
+  }
+
+  .video-demo__chapters {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.45rem;
+  }
+
+  .video-demo__caption {
+    font-size: var(--text-xs);
+    color: var(--color-ink-muted);
+    line-height: 1.5;
+  }
+</style>

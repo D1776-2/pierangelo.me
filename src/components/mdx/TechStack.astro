@@ -1,0 +1,55 @@
+---
+import { getGlossaryDefinition } from '../../data/glossary';
+import type { Locale } from '../../i18n/ui';
+
+interface Props {
+  items: string[];
+  locale: Locale;
+  heading?: string;
+}
+
+const { items, locale, heading } = Astro.props;
+const prefix = `gl-${Math.random().toString(36).slice(2, 7)}`;
+---
+
+<div class="tech-stack">
+  {heading && <p class="mono muted" style="font-size: var(--text-xs); margin-block-end: 0.65rem;">{heading}</p>}
+  <div class="tech-stack__list">
+    {items.map((item, idx) => {
+      const def = getGlossaryDefinition(item, locale);
+      const id = `${prefix}-${idx}`;
+      if (!def) {
+        return <span class="pill-tag">{item}</span>;
+      }
+      return (
+        <span class="tech-stack__item">
+          <button
+            type="button"
+            class="glossary-chip"
+            popovertarget={id}
+            aria-label={`${item} — ${locale === 'it' ? 'mostra definizione' : 'show definition'}`}
+          >
+            <span class="glossary-chip__dot" aria-hidden="true"></span>
+            <span>{item}</span>
+          </button>
+          <div id={id} popover="auto" class="glossary-popover glass-panel">
+            <span class="glossary-popover__title">{item}</span>
+            <p class="glossary-popover__text">{def}</p>
+          </div>
+        </span>
+      );
+    })}
+  </div>
+</div>
+
+<style>
+  .tech-stack__list {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.45rem;
+  }
+
+  .tech-stack__item {
+    display: inline-flex;
+  }
+</style>

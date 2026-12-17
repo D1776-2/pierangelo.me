@@ -1,0 +1,93 @@
+---
+title: 'Custom MCP Server Bridging LLMs & Autodesk Inventor'
+subtitle: 'Secure C#/.NET adapter (JSON-RPC 2.0) connecting ChatGPT and Codex to Autodesk Inventor COM APIs for prompt-driven parametric creation and verification of 3D parts and assemblies.'
+summary: 'Built a custom Windows x64 MCP server enabling LLMs to programmatically generate, modify, and geometrically inspect native .ipt and .iam CAD files across 48 local and remote test runs.'
+locale: 'en'
+slug: 'mcp-server-llm-cad-inventor'
+translationSlug: 'server-mcp-llm-cad-inventor'
+order: 2
+featured: true
+pillars: ['automation']
+role: 'Solutions Architect & Software Developer (in-house)'
+context: 'Digital R&D · AI & CAD Automation'
+period: '2026'
+status: 'v1.0.0 Validated'
+confidentialityLevel: 'architecture-only'
+coverImage: '/media/covers/mcp-inventor.svg'
+coverAlt: 'Architectural bridge diagram of the C#/.NET MCP server connecting LLM clients to Autodesk Inventor COM API'
+mediaTypes: ['Architecture', 'Video Slot', 'Metrics']
+metrics:
+  - value: '48'
+    label: 'Passed verifications'
+    note: '28 local runs + 20 remote tunnel runs'
+  - value: '13'
+    label: 'CAD models handled'
+    note: 'Native .ipt parts & .iam assemblies'
+  - value: 'JSON-RPC'
+    label: 'MCP 2.0 Protocol'
+    note: 'Typed tool invocation over stdio & tunnel'
+stack:
+  - 'MCP (JSON-RPC 2.0)'
+  - 'C# / .NET'
+  - 'Autodesk Inventor API'
+---
+
+## Context & Objective
+
+General-purpose LLMs excel at structured reasoning but normally operate isolated from desktop engineering CAD software. The goal was to prove a safe, deterministic, and auditable way to **connect LLM agents directly to Autodesk Inventor** for parametric modeling and automated geometric verification.
+
+## MCP Bridge Architecture
+
+<ArchitectureFlow
+  title="Secure Orchestration: Prompt → MCP Server → Autodesk Inventor"
+  subtitle="Every geometric operation is exposed as an explicit, typed MCP tool backed by local DPAPI credential storage and automatic read-back verification."
+  nodes={[
+    {
+      step: '01',
+      title: 'LLM Client (ChatGPT / Codex)',
+      layer: 'AI Layer',
+      detail: 'Translates natural-language engineering requests into structured tool invocations against the MCP schema.',
+      output: 'JSON-RPC 2.0 tool call',
+    },
+    {
+      step: '02',
+      title: 'Secure Tunnel & Auth',
+      layer: 'Transport',
+      detail: 'Controlled remote exposure via encrypted tunnel (cloudflared) paired with a WinForms controller and DPAPI-protected credentials.',
+      output: 'Authenticated session',
+    },
+    {
+      step: '03',
+      title: 'C# / .NET MCP Server',
+      layer: 'Adapter',
+      detail: 'Maps JSON-RPC commands onto deterministic Autodesk.Inventor.Interop COM calls on Windows x64.',
+      output: 'Native COM execution',
+    },
+    {
+      step: '04',
+      title: 'CAD Read-Back & QA',
+      layer: 'QA Loop',
+      detail: 'Creates or updates native .ipt/.iam models followed by automated geometric read-back to confirm dimensional integrity.',
+      output: 'Verified parameter report',
+    },
+  ]}
+/>
+
+## Evidence & Demo Slot
+
+<VideoDemo
+  title="Prompt-driven parametric generation and verification on a demo assembly"
+  poster="/media/covers/mcp-inventor.svg"
+  chapters={['MCP Handshake', 'Parametric Prompt', '.ipt/.iam Creation', 'Geometric Read-Back']}
+  placeholderNote="Prepared slot for a clean demo clip using a generic test geometry (zero proprietary parts, internal codes, or endpoints)."
+  caption="Verification suite covers 28 local stdio runs and 20 remote runs across the encrypted MCP tunnel."
+/>
+
+<DeepDive title="Security & governance details">
+  <p>
+    The adapter strictly exposes whitelisted operations (parameter inspection, controlled creation/modification, and geometric read-back) rather than arbitrary script execution.
+  </p>
+  <p>
+    Workstation credentials are stored via Windows <strong>DPAPI</strong>, and the local WinForms interface lets engineers start, monitor, or revoke the bridge on demand.
+  </p>
+</DeepDive>

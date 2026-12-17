@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 750" fill="none">
+  <rect width="1200" height="750" fill="#101521"/>
+  <defs>
+    <radialGradient id="glowOps" cx="50%" cy="48%" r="52%">
+      <stop offset="0%" stop-color="#3B82F6" stop-opacity="0.26"/>
+      <stop offset="55%" stop-color="#14B8A6" stop-opacity="0.14"/>
+      <stop offset="100%" stop-color="#101521" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <rect width="1200" height="750" fill="url(#glowOps)"/>
+  <!-- Three sleek internal web app cards -->
+  <rect x="86" y="150" width="318" height="450" rx="22" fill="#172033" stroke="#60A5FA" stroke-opacity="0.4"/>
+  <text x="116" y="202" fill="#93C5FD" font-family="monospace" font-size="13">01 // SERVERLESS</text>
+  <text x="116" y="246" fill="#F8FAFC" font-family="system-ui, sans-serif" font-size="24" font-weight="700">Weight Estimator</text>
+  <text x="116" y="286" fill="#94A3B8" font-family="monospace" font-size="13">Netlify Functions + Python</text>
+  <rect x="116" y="330" width="258" height="90" rx="12" fill="#1E2B44"/>
+  <text x="136" y="368" fill="#60A5FA" font-family="monospace" font-size="22" font-weight="700">46 Tests PASS</text>
+  <text x="136" y="398" fill="#CBD5E1" font-family="monospace" font-size="12">Hashed Server-Side Lookup</text>
+  <text x="116" y="556" fill="#94A3B8" font-family="monospace" font-size="12">v0.4 · 4 Real BOMs Verified</text>
+
+  <rect x="441" y="150" width="318" height="450" rx="22" fill="#152429" stroke="#2DD4BF" stroke-opacity="0.4"/>
+  <text x="471" y="202" fill="#5EEAD4" font-family="monospace" font-size="13">02 // OFFLINE SPA</text>
+  <text x="471" y="246" fill="#F8FAFC" font-family="system-ui, sans-serif" font-size="24" font-weight="700">Pallet Labels</text>
+  <text x="471" y="286" fill="#94A3B8" font-family="monospace" font-size="13">Zero-Server HTML/CSS/JS</text>
+  <rect x="471" y="330" width="258" height="90" rx="12" fill="#1A3238"/>
+  <text x="491" y="368" fill="#5EEAD4" font-family="monospace" font-size="22" font-weight="700">40-Row Batch</text>
+  <text x="491" y="398" fill="#CBD5E1" font-family="monospace" font-size="12">Excel Paste → A4 Landscape</text>
+  <text x="471" y="556" fill="#94A3B8" font-family="monospace" font-size="12">Zoom · Undo/Redo · Offline</text>
+
+  <rect x="796" y="150" width="318" height="450" rx="22" fill="#1D1930" stroke="#A78BFA" stroke-opacity="0.4"/>
+  <text x="826" y="202" fill="#C4B5FD" font-family="monospace" font-size="13">03 // HR &amp; ADMIN</text>
+  <text x="826" y="246" fill="#F8FAFC" font-family="system-ui, sans-serif" font-size="24" font-weight="700">Timesheet Sheets</text>
+  <text x="826" y="286" fill="#94A3B8" font-family="monospace" font-size="13">XLSX Parser → A4 PDF</text>
+  <rect x="826" y="330" width="258" height="90" rx="12" fill="#272142"/>
+  <text x="846" y="368" fill="#C4B5FD" font-family="monospace" font-size="22" font-weight="700">Auto Overtime</text>
+  <text x="846" y="398" fill="#CBD5E1" font-family="monospace" font-size="12">Interactive Audit &amp; Archive</text>
+  <text x="826" y="556" fill="#94A3B8" font-family="monospace" font-size="12">End-to-End Real XLSX QA</text>
+</svg>

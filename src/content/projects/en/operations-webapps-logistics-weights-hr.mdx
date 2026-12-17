@@ -1,0 +1,103 @@
+---
+title: 'Operational Web Apps Suite: Logistics, Weight Estimation & HR'
+subtitle: 'Three lightweight web applications (serverless and offline-first) digitizing BOM shipping-weight estimates, Excel-to-pallet label printing, and HR monthly timesheet reporting.'
+summary: 'Built focused internal web tools with HTML/CSS/JS, Python, and Netlify Functions: hashed server-side weight estimator (46 auto tests), zero-server offline pallet labels (40-row batches), and XLSX-to-A4 PDF HR timesheets.'
+locale: 'en'
+slug: 'operations-webapps-logistics-weights-hr'
+translationSlug: 'suite-webapp-logistica-pesi-hr'
+order: 7
+featured: false
+pillars: ['martech', 'automation']
+role: 'Internal Tools Architect & Full-Stack Developer'
+context: 'Operations, Logistics & HR Administration'
+period: '2026'
+status: '3 Tools Validated'
+confidentialityLevel: 'architecture-only'
+coverImage: '/media/covers/ops-webapps-suite.svg'
+coverAlt: 'Overview of three internal operational web apps: serverless weight estimator with hashed lookup, offline pallet label generator, and XLSX-to-PDF HR timesheets'
+mediaTypes: ['Architecture', 'Comparison', 'Metrics']
+metrics:
+  - value: '46'
+    label: 'Weight estimator auto tests'
+    note: 'Verified across 4 real ERP/CAD Bills of Materials'
+  - value: '40 rows'
+    label: 'Offline A4 label batches'
+    note: 'Multi-row Excel paste with zero server or install'
+  - value: 'Hashed'
+    label: 'Protected server catalog'
+    note: 'Netlify Functions with 1-hour authenticated sessions'
+  - value: 'A4 PDF'
+    label: 'Standardized print outputs'
+    note: 'Aligned with corporate Design System v1.0'
+stack:
+  - 'Serverless Functions'
+  - 'SheetJS & Python/openpyxl'
+  - 'Design System & AGENTS.md'
+  - 'Astro & Cloudflare Pages'
+---
+
+## Context: Removing Daily Cross-Department Friction
+
+Beyond flagship CAD and AI initiatives, substantial operational friction lives in everyday workflows tied to fragile spreadsheets: estimating shipping weight from a BOM, formatting multi-page pallet labels, or reconciling monthly HR attendance exports.
+
+My approach was to build **focused, zero-friction web micro-products governed by the corporate Design System**, matching each tool to the leanest, safest architecture for its environment (protected serverless backend vs 100% offline-first SPA).
+
+## Architecture Across the Three Tools
+
+<ArchitectureFlow
+  title="Three Architectural Patterns for Distinct Operational Needs"
+  subtitle="Each micro-application uses the minimal infrastructure needed to maximize reliability, data protection, and shop-floor adoption."
+  nodes={[
+    {
+      step: '01',
+      title: 'BOM Weight Estimator (v0.4)',
+      layer: 'Serverless + Python',
+      detail: 'Browser BOM upload + Netlify Functions with 1-hour session auth and hashed part-code lookup on a server-side catalog.',
+      output: '46 tests · unit/weight anomaly alerts',
+    },
+    {
+      step: '02',
+      title: 'Offline Pallet Labels',
+      layer: 'Standalone SPA',
+      detail: 'Zero-server HTML/CSS/JS app requiring no installation: multi-row Excel copy/paste, live zoom preview, and undo/redo.',
+      output: 'A4 landscape PDF (40-row batch)',
+    },
+    {
+      step: '03',
+      title: 'HR Timesheet Automation',
+      layer: 'XLSX → PDF',
+      detail: 'Parses monthly attendance XLSX exports with interactive reason/absence editing and automatic holiday/weekend overtime suggestions.',
+      output: 'Archive-ready A4 PDF sheets',
+    },
+  ]}
+/>
+
+## Security & Reliability Highlights
+
+<CompareView
+  title="Key design choices: protected catalog vs offline simplicity"
+  left={{
+    label: 'Logistics Weight Estimator (Serverless)',
+    badge: '46 TESTS PASSED',
+    points: [
+      'The corporate weight catalog is never shipped to the browser: Netlify Functions run hashed code lookups behind 1-hour authenticated sessions.',
+      'Automatically flags part numbers carrying provisional weights or inconsistent units of measure.',
+      'Reconciled across 4 real flat BOMs (ERP and Inventor) plus a companion local Python utility.',
+    ],
+  }}
+  right={{
+    label: 'Offline Logistics & HR Administration',
+    badge: 'ZERO INSTALL',
+    points: [
+      'Pallet Label Generator verified on Chrome/Chromium completely offline up to 40 Excel rows with multi-page A4 print layout.',
+      'HR Timesheets app validated end-to-end on two real monthly exports (activity log & summary) with persistent per-employee edits.',
+      'UI and PDF templates standardized via Design System v1.0.',
+    ],
+  }}
+/>
+
+<DeepDive title="Why avoid monolithic software for internal micro-workflows">
+  <p>
+    Shipping focused web tools—serverless whenever sensitive catalogs must stay server-side, standalone offline for warehouse terminals—cuts delivery and maintenance overhead while enabling immediate adoption across logistics and admin teams with zero extra licenses.
+  </p>
+</DeepDive>

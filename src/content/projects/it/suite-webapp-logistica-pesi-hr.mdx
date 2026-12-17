@@ -1,0 +1,103 @@
+---
+title: 'Suite Web App Operative: Logistica, Stima Pesi & HR'
+subtitle: 'Tre applicazioni web leggere (serverless e offline-first) per digitalizzare stima pesi da distinte ERP/CAD, stampa etichette pallet da Excel e prospetti ore amministrativi.'
+summary: 'Sviluppo di micro-prodotti web operativi in HTML/CSS/JS, Python e Netlify Functions: stima pesi con lookup protetto da hash (46 test), generatore etichette offline (fino a 40 righe) e gestione prospetti ore HR da XLSX a PDF A4.'
+locale: 'it'
+slug: 'suite-webapp-logistica-pesi-hr'
+translationSlug: 'operations-webapps-logistics-weights-hr'
+order: 7
+featured: false
+pillars: ['martech', 'automation']
+role: 'Internal Tools Architect & Full-Stack Developer'
+context: 'Operations, Logistica & HR Administration'
+period: '2026'
+status: '3 Tool Collaudati'
+confidentialityLevel: 'architecture-only'
+coverImage: '/media/covers/ops-webapps-suite.svg'
+coverAlt: 'Panoramica delle tre web app operative: stima pesi serverless con lookup hash, generatore etichette pallet offline e prospetti ore HR da XLSX a PDF'
+mediaTypes: ['Architettura', 'Confronto', 'Metriche']
+metrics:
+  - value: '46'
+    label: 'Test automatici stima pesi'
+    note: 'Coerenza verificata su 4 distinte reali ERP/CAD'
+  - value: '40 righe'
+    label: 'Batch etichette A4 offline'
+    note: 'Copia-incolla da Excel senza server né installazione'
+  - value: 'Hash'
+    label: 'Catalogo protetto server-side'
+    note: 'Netlify Functions con sessione da 1 ora'
+  - value: 'A4 PDF'
+    label: 'Output stampa standardizzati'
+    note: 'Conformi al Design System aziendale v1.0'
+stack:
+  - 'Serverless Functions'
+  - 'SheetJS & Python/openpyxl'
+  - 'Design System & AGENTS.md'
+  - 'Astro & Cloudflare Pages'
+---
+
+## Contesto: colmare i "piccoli attriti" quotidiani tra reparti
+
+Oltre ai grandi progetti CAD/AI, molte inefficienze aziendali nascono in processi operativi quotidiani gestiti con fogli Excel fragili: calcolare il peso di spedizione di una distinta, preparare etichette pallet multipagina o riconciliare gli export mensili delle presenze HR.
+
+L'approccio adottato è stato progettare **web app mirate, zero-frizione e aderenti al Design System aziendale**, scegliendo per ciascuna l'architettura più leggera e sicura rispetto al contesto d'uso (serverless con catalogo protetto oppure 100% offline-first).
+
+## Architettura dei Tre Strumenti
+
+<ArchitectureFlow
+  title="Tre Pattern Architetturali per Esigenze Operative Diverse"
+  subtitle="Ogni micro-applicazione usa il minimo indispensabile di infrastruttura per massimizzare affidabilità, sicurezza del dato e adozione in reparto."
+  nodes={[
+    {
+      step: '01',
+      title: 'Stima Pesi Logistici (v0.4)',
+      layer: 'Serverless + Python',
+      detail: 'Upload distinta ERP/CAD nel browser + Netlify Functions con sessione 1h e lookup tramite hash dei codici su catalogo server-side.',
+      output: '46 test · alert anomalie peso',
+    },
+    {
+      step: '02',
+      title: 'Etichette Pallet Offline',
+      layer: 'Standalone SPA',
+      detail: 'Singola app HTML/CSS/JS senza server né installazione: incolla multi-riga da Excel, anteprima zoom e undo/redo.',
+      output: 'PDF A4 orizzontale (40 righe)',
+    },
+    {
+      step: '03',
+      title: 'Prospetti Ore HR & Admin',
+      layer: 'XLSX → PDF',
+      detail: 'Parsing di file XLSX mensili presenze, revisione interattiva causali/assenze e proposta automatica straordinari festivi/weekend.',
+      output: 'Prospetti A4 pronti archivio',
+    },
+  ]}
+/>
+
+## Dettaglio Sicurezza & Affidabilità
+
+<CompareView
+  title="Scelte progettuali chiave: protezione catalogo vs semplicità offline"
+  left={{
+    label: 'Stima Pesi Logistici (Serverless)',
+    badge: '46 TEST PASSATI',
+    points: [
+      'Il catalogo pesi aziendale non viene mai esposto al client: le Netlify Functions eseguono lookup tramite impronte/hash dei codici con sessione temporizzata (1h).',
+      'Segnalazione automatica di codici con pesi provvisori o unità di misura incoerenti.',
+      'Coerenza confermata su 4 distinte piane reali (ERP e Inventor) + utility Python locale.',
+    ],
+  }}
+  right={{
+    label: 'Logistica Offline & Amministrazione HR',
+    badge: 'ZERO INSTALL',
+    points: [
+      'Generatore Etichette Pallet collaudato su Chrome/Chromium anche offline fino a 40 righe da Excel con impaginazione A4 multipagina.',
+      'Web app Prospetti Ore collaudata end-to-end su due esportazioni mensili reali (cartellino attività e riepilogo) con modifiche persistenti per dipendente.',
+      'Interfacce e stampe PDF allineate al Design System v1.0.',
+    ],
+  }}
+/>
+
+<DeepDive title="Perché evitare software monolitici per i micro-processi interni">
+  <p>
+    Sviluppare piccoli strumenti web mirati (serverless quando servono segreti/cataloghi protetti, standalone offline per il magazzino) riduce drasticamente tempi di rilascio e manutenzione, permettendo ai reparti logistica e amministrazione di adottarli subito senza licenze o training complessi.
+  </p>
+</DeepDive>

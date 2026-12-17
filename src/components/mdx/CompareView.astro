@@ -1,0 +1,132 @@
+---
+export interface CompareSide {
+  label: string;
+  badge?: string;
+  src?: string;
+  alt?: string;
+  points?: string[];
+  codeSnippet?: string;
+}
+
+interface Props {
+  title: string;
+  left: CompareSide;
+  right: CompareSide;
+  caption?: string;
+}
+
+const { title, left, right, caption } = Astro.props;
+const sides = [left, right];
+---
+
+<figure class="compare-view editorial-card">
+  <div class="compare-view__head">
+    <span class="eyebrow">COMPARE // DIFF</span>
+    <strong style="font-size: var(--text-base);">{title}</strong>
+  </div>
+
+  <div class="compare-view__grid">
+    {sides.map((side) => (
+      <div class="compare-pane">
+        <div class="compare-pane__bar">
+          <strong style="font-size: var(--text-sm);">{side.label}</strong>
+          {side.badge && <span class="pill-tag">{side.badge}</span>}
+        </div>
+
+        {side.src && (
+          <button
+            type="button"
+            class="compare-pane__media"
+            data-lightbox-src={side.src}
+            data-lightbox-kind="image"
+            data-lightbox-alt={side.alt ?? side.label}
+            data-lightbox-title={`${title} — ${side.label}`}
+          >
+            <img src={side.src} alt={side.alt ?? side.label} loading="lazy" decoding="async" />
+          </button>
+        )}
+
+        {side.points && side.points.length > 0 && (
+          <ul class="compare-pane__points">
+            {side.points.map((pt) => (
+              <li>{pt}</li>
+            ))}
+          </ul>
+        )}
+
+        {side.codeSnippet && (
+          <pre tabindex="0" role="region" aria-label={side.label}><code>{side.codeSnippet}</code></pre>
+        )}
+      </div>
+    ))}
+  </div>
+
+  {caption && <figcaption class="muted" style="font-size: var(--text-xs);">{caption}</figcaption>}
+</figure>
+
+<style>
+  .compare-view {
+    container-type: inline-size;
+    margin-block: var(--space-8);
+    display: grid;
+    gap: var(--space-5);
+  }
+
+  .compare-view__head {
+    display: grid;
+    gap: 0.25rem;
+  }
+
+  .compare-view__grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: var(--space-4);
+  }
+
+  @container (max-width: 38rem) {
+    .compare-view__grid {
+      grid-template-columns: 1fr;
+    }
+  }
+
+  .compare-pane {
+    background: var(--color-surface-subtle);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-md);
+    padding: var(--space-4);
+    display: grid;
+    align-content: start;
+    gap: var(--space-3);
+  }
+
+  .compare-pane__bar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--space-2);
+  }
+
+  .compare-pane__media {
+    display: block;
+    inline-size: 100%;
+    border-radius: var(--radius-sm);
+    overflow: hidden;
+    border: 1px solid var(--color-border);
+    cursor: zoom-in;
+  }
+
+  .compare-pane__media img {
+    inline-size: 100%;
+    aspect-ratio: 16 / 10;
+    object-fit: cover;
+  }
+
+  .compare-pane__points {
+    margin: 0;
+    padding-inline-start: 1.15rem;
+    display: grid;
+    gap: 0.4rem;
+    font-size: var(--text-sm);
+    color: var(--color-ink-muted);
+  }
+</style>

@@ -1,0 +1,15 @@
+---
+interface Props {
+  title: string;
+  open?: boolean;
+}
+
+const { title, open = false } = Astro.props;
+---
+
+<details class="deep-dive" open={open}>
+  <summary class="deep-dive__summary">{title}</summary>
+  <div class="deep-dive__body">
+    <slot />
+  </div>
+</details>

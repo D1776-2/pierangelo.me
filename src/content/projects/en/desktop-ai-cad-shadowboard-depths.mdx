@@ -1,0 +1,116 @@
+---
+title: 'Offline Desktop AI for Shadowboard Design & STEP Depth Extraction'
+subtitle: 'Two standalone Windows desktop apps built with Python, PySide6, Open CASCADE, and local EfficientSAM-Ti on ONNX Runtime (CPU) to automate silhouette extraction, nesting, and milling depth sheets.'
+summary: 'Engineered and evolved (v1.3.3) offline CAD/CAM desktop software: local AI segmentation reducing DXF vertices by -62% (296 to 112) via axis reconstruction, 259-shape offline library, and 0.001 mm STEP depth extraction.'
+locale: 'en'
+slug: 'desktop-ai-cad-shadowboard-depths'
+translationSlug: 'ai-desktop-cad-shadowboard-profondita'
+order: 4
+featured: true
+pillars: ['automation']
+role: 'Industrial Software & Applied AI Developer (in-house)'
+context: 'Digital R&D · CAD/CAM & Offline Computer Vision'
+period: '2026'
+status: 'v1.3.3 Validated'
+confidentialityLevel: 'sanitized'
+coverImage: '/media/covers/desktop-ai-cad.svg'
+coverAlt: 'Conceptual overview of offline ONNX AI axis-aligned silhouette optimization (-62% DXF vertices) and Open CASCADE STEP pocket depth extraction'
+mediaTypes: ['Architecture', 'Comparison', 'Video Slot']
+metrics:
+  - value: '-62%'
+    label: 'DXF vertices reduced'
+    note: '296 → 112 on sample tool (≥ 1.03 mm clearance)'
+  - value: '259'
+    label: 'Offline DXF shapes'
+    note: 'Standalone app + 81 integrated catalog PDFs'
+  - value: '0.001 mm'
+    label: 'STEP contour tolerance'
+    note: 'Automated pockets, steps & through-holes'
+  - value: '100%'
+    label: 'Local CPU AI (ONNX)'
+    note: 'EfficientSAM-Ti offline with zero cloud uploads'
+stack:
+  - 'Python / PySide6'
+  - 'EfficientSAM-Ti (ONNX)'
+  - 'Open CASCADE (OCP)'
+---
+
+## Context: Digitizing Tool Capture & CAM Preparation
+
+Designing custom foam shadowboards from photos or 3D scans—and extracting exact machining depths from STEP models for CNC operators—typically requires hours of manual CAD tracing and noisy DXF cleanup before CAM toolpaths can run.
+
+I built **two 100% offline standalone Windows applications** (packaged via PyInstaller), engineered to run directly on engineering and shop-floor workstations with zero cloud dependencies.
+
+## Desktop Architecture
+
+<ArchitectureFlow
+  title="From Calibrated Photo / 3D Scan to CAM-Ready DXF & Operator Sheets"
+  subtitle="Local CPU computer vision (ONNX Runtime) combined with the Open CASCADE 7.9.3 geometric kernel for shop-floor outputs."
+  nodes={[
+    {
+      step: '01',
+      title: 'Capture & Local AI',
+      layer: 'OpenCV / ONNX',
+      detail: 'Segments calibrated photos and 3D STL scans using EfficientSAM-Ti running completely offline on CPU.',
+      output: 'Clean tool silhouette mask',
+    },
+    {
+      step: '02',
+      title: 'Axis Reconstruction (v1.3.3)',
+      layer: 'Shapely / ezdxf',
+      detail: 'Symmetric & axis-contour tracing with 1 mm gap handling and aggressive geometric simplification.',
+      output: '296 → 112 vertices (-62%)',
+    },
+    {
+      step: '03',
+      title: 'Nesting & Offline Library',
+      layer: 'PySide6 Qt',
+      detail: 'Interactive layout nesting backed by 259 verified DXF templates and 81 offline catalog PDFs.',
+      output: 'Closed mm DXF + STEP',
+    },
+    {
+      step: '04',
+      title: 'STEP Depth Extraction',
+      layer: 'Open CASCADE',
+      detail: 'Automatically detects pockets, steps, and through-holes with tangent contour repair at 0.001 mm tolerance.',
+      output: '1:1 DXF + A4 Operator PDF',
+    },
+  ]}
+/>
+
+## Geometric Optimization & Shop-Floor Outputs
+
+<CompareView
+  title="Verified results across sanitized real-world cases"
+  left={{
+    label: 'AI Shadowboard Designer (v1.3.3)',
+    badge: '-62% VERTICES',
+    points: [
+      'Reduced DXF vertex count from 296 to 112 (-62%) on benchmark industrial tooling via axis reconstruction.',
+      'Preserved minimum functional clearance of 1.03 mm verified across multiple tools.',
+      'Synchronized export to closed millimeter DXF, STEP solids, and summary PDFs.',
+    ],
+  }}
+  right={{
+    label: 'STEP Machining Depth Extractor',
+    badge: '0.001 MM TOL.',
+    points: [
+      'Automated Z-depth recognition for pockets, steps, and through-holes via Open CASCADE 7.9.3.',
+      'Automatic tangent contour repair producing clean CAM-ready toolpaths.',
+      'Synchronized generation of 1:1 DXF profiles and A4 technical operator sheets.',
+    ],
+  }}
+/>
+
+<VideoDemo
+  title="Offline ONNX segmentation, axis simplification, and DXF/STEP export"
+  poster="/media/covers/desktop-ai-cad.svg"
+  chapters={['Calibrated photo', 'ONNX segmentation', 'Axis simplification', 'CAM & PDF export']}
+  placeholderNote="Prepared slot for a demo clip using a generic test object (excluding proprietary client catalogs or tooling)."
+/>
+
+<DeepDive title="Why run EfficientSAM-Ti locally on ONNX Runtime">
+  <p>
+    Running segmentation locally via <strong>ONNX Runtime on CPU</strong> guarantees predictable latency even on shop-floor PCs without dedicated GPUs, removes recurring API fees, and keeps industrial photos and CAD geometries 100% inside the company perimeter.
+  </p>
+</DeepDive>

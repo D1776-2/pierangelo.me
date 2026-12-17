@@ -1,0 +1,63 @@
+---
+import type { CollectionEntry } from 'astro:content';
+import { getLocalizedPath, UI, type Locale } from '../i18n/ui';
+
+interface Props {
+  project: CollectionEntry<'projects'>;
+  locale: Locale;
+}
+
+const { project, locale } = Astro.props;
+const { data } = project;
+const t = UI[locale];
+const href = getLocalizedPath(locale, 'projects', data.slug);
+---
+
+<article
+  class="project-card-wrap"
+  data-project-card
+  data-pillars={data.pillars.join(',')}
+>
+  <a class="editorial-card editorial-card--interactive project-card" href={href}>
+    <div class="project-card__cover">
+      <img
+        src={data.coverImage}
+        alt={data.coverAlt}
+        width="800"
+        height="500"
+        loading="lazy"
+        decoding="async"
+      />
+      {data.mediaTypes.length > 0 && (
+        <div class="project-card__formats glass-pill" aria-hidden="true">
+          {data.mediaTypes.join(' · ')}
+        </div>
+      )}
+    </div>
+
+    <div class="project-card__meta">
+      <div style="display: flex; flex-wrap: wrap; gap: 0.35rem;">
+        {data.pillars.map((pillar) => (
+          <span class="pill-tag" data-pillar={pillar}>
+            {t.pillars[pillar].label}
+          </span>
+        ))}
+      </div>
+      <span class="mono muted" style="font-size: 0.72rem;">{data.period}</span>
+    </div>
+
+    <div class="stack" style="--stack-gap: 0.55rem;">
+      <h3 class="project-card__title">{data.title}</h3>
+      <p class="project-card__summary">{data.summary}</p>
+    </div>
+
+    <div class="project-card__kpis">
+      {data.metrics.slice(0, 2).map((metric) => (
+        <div>
+          <span class="kpi-mini__value">{metric.value}</span>
+          <span class="kpi-mini__label">{metric.label}</span>
+        </div>
+      ))}
+    </div>
+  </a>
+</article>

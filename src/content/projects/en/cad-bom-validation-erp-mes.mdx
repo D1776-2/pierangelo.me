@@ -1,0 +1,111 @@
+---
+title: 'CAD/BOM Validation Pipeline → ERP & CAM Reconciliation'
+subtitle: 'Deterministic quality gate in Autodesk Inventor (v0.3.4, 119 XML rules, SHA-256) and end-to-end data reconciliation across CAD, ERP, and CAM tube-cutting lines.'
+summary: 'Designed and built a CAD/BOM validation and ERP/CAM reconciliation pipeline (162 automated tests passed), guaranteeing zero delta across a 182-occurrence CAD assembly and 98 real cutting lines / 1,212 tubes.'
+locale: 'en'
+slug: 'cad-bom-validation-erp-mes'
+translationSlug: 'validazione-cad-bom-erp-mes'
+order: 3
+featured: true
+pillars: ['automation']
+role: 'Process & CAD/ERP/CAM Integration Specialist'
+context: 'Operations IT · B2B Manufacturing'
+period: '2025 – 2026'
+status: 'v0.3.4 Validated'
+confidentialityLevel: 'architecture-only'
+coverImage: '/media/covers/cad-erp-validator.svg'
+coverAlt: 'Conceptual interface of the v0.3.4 deterministic CAD/BOM validator showing 162 passing tests, 1,212 tubes reconciled at zero delta, and SHA-256 verification'
+mediaTypes: ['Architecture', 'Comparison', 'Metrics']
+metrics:
+  - value: '162'
+    label: 'Automated tests passed'
+    note: '119 XML rules across 23 technical tables'
+  - value: '0 Δ'
+    label: 'CAD → ERP → CAM drift'
+    note: '182 CAD occurrences · 98 lines / 1,212 tubes'
+  - value: '11/11'
+    label: 'Simulated faults caught'
+    note: '+ 2 critical geometric CAD defects confirmed'
+  - value: 'SHA-256'
+    label: 'Audit & isometric PDF'
+    note: 'Signed visual PDF, HTML, and CSV reports'
+stack:
+  - 'iLogic / VB.NET'
+  - 'Autodesk Inventor API'
+  - 'SheetJS & Python/openpyxl'
+  - 'SHA-256'
+  - 'ERP / MES'
+---
+
+## The Problem: Friction Across CAD → ERP → Shop Floor
+
+When a CAD assembly flows from engineering into enterprise ERP and CAM cutting software, minor inconsistencies in `iProperties`, constraints, model states, or BOM quantities cascade directly onto the shop floor—causing cutting errors, machine downtime, and procurement drift.
+
+This project establishes a **deterministic validation and reconciliation ecosystem (v0.3.4)** spanning the entire chain: from geometric and BOM checks inside Autodesk Inventor to cross-verifying ERP and CAM tube-cutting batches, complemented by a **27-rule browser BOM converter (v2.5)**.
+
+## End-to-End Pipeline Architecture
+
+<ArchitectureFlow
+  title="Deterministic Quality Gate: CAD → ERP → CAM Cutting"
+  subtitle="Native Inventor inspection, 119-rule XML engine synced with 3D Configurator v64, Python/SheetJS reconciliation, and signed reporting."
+  nodes={[
+    {
+      step: '01',
+      title: 'Native Inventor Inspection',
+      layer: 'iLogic / VB.NET',
+      detail: 'Automated auditing of occurrences, constraints, solid interferences, model states, iProperties, and BOM hierarchy.',
+      output: '182 occurrences · 12,246 pairs',
+    },
+    {
+      step: '02',
+      title: '119-Rule XML Engine',
+      layer: 'Validation',
+      detail: 'Deterministic verification of 133 values across 23 engineering tables aligned with 3D Configurator v64.',
+      output: '162 automated tests passed',
+    },
+    {
+      step: '03',
+      title: 'ERP / CAM Reconciliation',
+      layer: 'Python + SheetJS',
+      detail: 'Offline end-to-end verification across CAD, ERP, and CAM cutting queues (Python/openpyxl + 27-rule web converter v2.5).',
+      output: '98 lines · 1,212 tubes (Δ = 0)',
+    },
+    {
+      step: '04',
+      title: 'SHA-256 & Isometric PDF',
+      layer: 'Audit & Report',
+      detail: 'Branded visual PDF summary with isometric view, HTML/CSV reports, and SHA-256 digest for immutable release proof.',
+      output: '11/11 tampering tests caught',
+    },
+  ]}
+/>
+
+## Validation Results on Real Production Orders
+
+<CompareView
+  title="Impact on BOM release and cutting preparation"
+  left={{
+    label: 'Traditional manual workflow',
+    badge: 'BEFORE',
+    points: [
+      'Ad-hoc visual inspections across iProperties, joints, and model states.',
+      'BOM and cutting mismatches discovered only after ERP import or at the machine.',
+      'No immutable proof tying a shop-floor batch to its validated engineering state.',
+    ],
+  }}
+  right={{
+    label: 'Deterministic pipeline v0.3.4 + Web Converter v2.5',
+    badge: 'AFTER',
+    points: [
+      'Real pilot assembly checked (182 occurrences, 240 constraints, 12,246 solid pairs) with zero BOM delta and 2 critical geometric defects confirmed by engineering.',
+      'Offline end-to-end reconciliation across two real orders: 98 cutting lines and 1,212 tubes verified at zero discrepancy.',
+      '11/11 simulated data mutations intercepted plus isometric PDF summary and SHA-256 audit hash.',
+    ],
+  }}
+/>
+
+<DeepDive title="Alignment with specialized ERP/MES training">
+  <p>
+    The 119-rule XML schema and ERP/CAM reconciliation suite directly operationalize the data-integrity concepts from specialized training in <strong>ERP warehouse management and MES applications</strong> (CNA Formazione Emilia-Romagna, 2025), bridging mechanical engineering metadata with real shop-floor execution.
+  </p>
+</DeepDive>

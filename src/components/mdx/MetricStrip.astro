@@ -1,0 +1,66 @@
+---
+export interface MetricItem {
+  value: string;
+  label: string;
+  note?: string;
+}
+
+interface Props {
+  items: MetricItem[];
+}
+
+const { items } = Astro.props;
+---
+
+<div class="metric-strip-wrap">
+  <div class="metric-strip">
+    {items.map((item) => (
+      <div class="editorial-card metric-tile">
+        <span class="metric-tile__value">{item.value}</span>
+        <span class="metric-tile__label">{item.label}</span>
+        {item.note && <span class="metric-tile__note">{item.note}</span>}
+      </div>
+    ))}
+  </div>
+</div>
+
+<style>
+  .metric-strip-wrap {
+    container-type: inline-size;
+    margin-block: var(--space-8);
+  }
+
+  .metric-strip {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 11.5rem), 1fr));
+    gap: var(--space-4);
+  }
+
+  .metric-tile {
+    padding: var(--space-5);
+    display: grid;
+    align-content: start;
+    gap: 0.3rem;
+  }
+
+  .metric-tile__value {
+    font-family: var(--font-mono);
+    font-size: clamp(1.35rem, 1.1rem + 0.9vw, 1.85rem);
+    font-weight: 700;
+    color: var(--color-accent);
+    line-height: 1.1;
+  }
+
+  .metric-tile__label {
+    font-size: var(--text-sm);
+    font-weight: 600;
+    color: var(--color-ink);
+    line-height: 1.35;
+  }
+
+  .metric-tile__note {
+    font-size: var(--text-xs);
+    color: var(--color-ink-muted);
+    line-height: 1.4;
+  }
+</style>

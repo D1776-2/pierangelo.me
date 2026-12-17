@@ -1,0 +1,111 @@
+---
+title: 'Pipeline Validazione CAD/BOM → ERP & Riconciliazione CAM'
+subtitle: 'Controllo qualità deterministico in Autodesk Inventor (v0.3.4, 119 regole XML, SHA-256) e riconciliazione end-to-end tra CAD, ERP gestionale e macchine taglio CAM.'
+summary: 'Progettazione e sviluppo di una pipeline di validazione CAD/BOM e riconciliazione ERP/CAM (162 test automatici superati), garantendo delta zero su 182 occorrenze CAD e su 98 righe di taglio / 1.212 tubi reali.'
+locale: 'it'
+slug: 'validazione-cad-bom-erp-mes'
+translationSlug: 'cad-bom-validation-erp-mes'
+order: 3
+featured: true
+pillars: ['automation']
+role: 'Process & CAD/ERP/CAM Integration Specialist'
+context: 'Operations IT · Manifatturiero B2B'
+period: '2025 – 2026'
+status: 'v0.3.4 Collaudata'
+confidentialityLevel: 'architecture-only'
+coverImage: '/media/covers/cad-erp-validator.svg'
+coverAlt: 'Interfaccia concettuale del validatore deterministico CAD/BOM v0.3.4 con 162 test automatici, 1.212 tubi riconciliati a delta zero e firma SHA-256'
+mediaTypes: ['Architettura', 'Confronto', 'Metriche']
+metrics:
+  - value: '162'
+    label: 'Test automatici superati'
+    note: '119 regole XML su 23 tabelle tecniche'
+  - value: '0 Δ'
+    label: 'Scostamento CAD → ERP → CAM'
+    note: '182 occorrenze CAD · 98 righe / 1.212 tubi'
+  - value: '11/11'
+    label: 'Alterazioni simulate bloccate'
+    note: '+ 2 anomalie geometriche critiche rilevate'
+  - value: 'SHA-256'
+    label: 'Evidenze & PDF isometrico'
+    note: 'Reportistica grafica, HTML e CSV firmata'
+stack:
+  - 'iLogic / VB.NET'
+  - 'Autodesk Inventor API'
+  - 'SheetJS & Python/openpyxl'
+  - 'SHA-256'
+  - 'ERP / MES'
+---
+
+## Il Problema: l'attrito lungo la catena CAD → ERP → Produzione
+
+Quando un assieme CAD attraversa l'ufficio tecnico, l'ERP gestionale e il software CAM di taglio, anche piccole incoerenze in `iProperties`, vincoli, stati modello o quantità in distinta base (BOM) si propagano fino al reparto produttivo generando errori di taglio, fermi macchina o riordini errati.
+
+Questo progetto introduce un **ecosistema deterministico di validazione e riconciliazione (v0.3.4)** che copre l'intera catena: dal controllo geometrico e BOM dentro Autodesk Inventor fino alla verifica incrociata dei lotti di taglio CAM, includendo un **convertitore web Verifica Distinte (v2.5 a 27 regole)**.
+
+## Architettura della Pipeline End-to-End
+
+<ArchitectureFlow
+  title="Gate Deterministico CAD → ERP → CAM Taglio"
+  subtitle="Estrazione nativa Inventor, motore a 119 regole XML allineato al Configuratore 3D v64, riconciliazione Python/SheetJS e reportistica tracciata."
+  nodes={[
+    {
+      step: '01',
+      title: 'Ispezione Nativa Inventor',
+      layer: 'iLogic / VB.NET',
+      detail: 'Analisi automatica di occorrenze, vincoli, interferenze solide, stati modello, iProperties e struttura BOM.',
+      output: '182 occorrenze · 12.246 coppie',
+    },
+    {
+      step: '02',
+      title: 'Motore 119 Regole XML',
+      layer: 'Validation',
+      detail: 'Verifica deterministica su 133 valori distribuiti su 23 tabelle tecniche, sincronizzata con il Configuratore 3D v64.',
+      output: '162 test automatici passati',
+    },
+    {
+      step: '03',
+      title: 'Riconciliazione ERP / CAM',
+      layer: 'Python + SheetJS',
+      detail: 'Verifica end-to-end dei file tra CAD, ERP e linee taglio CAM (Python/openpyxl + convertitore web v2.5 a 27 regole).',
+      output: '98 righe · 1.212 tubi (Δ = 0)',
+    },
+    {
+      step: '04',
+      title: 'Evidenze SHA-256 & PDF',
+      layer: 'Audit & Report',
+      detail: 'Sintesi PDF grafica con vista isometrica, report HTML/CSV e firma SHA-256 per la tracciabilità del rilascio.',
+      output: '11/11 alterazioni intercettate',
+    },
+  ]}
+/>
+
+## Risultati di Collaudo su Commesse Reali
+
+<CompareView
+  title="Impatto sul flusso di rilascio distinte e taglio"
+  left={{
+    label: 'Workflow manuale tradizionale',
+    badge: 'PRIMA',
+    points: [
+      'Controlli visivi non sistematici su proprietà, vincoli e giunti strutturali.',
+      'Discrepanze BOM/taglio scoperte solo dopo l’importazione in ERP o a bordo macchina.',
+      'Nessuna evidenza immutabile della versione esatta validata prima della produzione.',
+    ],
+  }}
+  right={{
+    label: 'Pipeline deterministica v0.3.4 + Verifica Web v2.5',
+    badge: 'DOPO',
+    points: [
+      'Collaudo su assieme reale (182 occorrenze, 240 vincoli, 12.246 coppie solide) con delta zero BOM e 2 anomalie geometriche critiche confermate dal tecnico.',
+      'Validazione offline su due commesse reali: 98 righe di taglio e 1.212 tubi riconciliati a scostamento zero.',
+      '11/11 alterazioni simulate intercettate + sintesi PDF grafica con vista isometrica e hash SHA-256.',
+    ],
+  }}
+/>
+
+<DeepDive title="Integrazione con la formazione ERP/MES">
+  <p>
+    La progettazione del motore a 119 regole XML e dei test di riconciliazione ERP/CAM integra i principi approfonditi nella formazione specialistica su <strong>gestione del magazzino ERP e applicazioni MES</strong> (CNA Formazione Emilia-Romagna, 2025), allineando il modello dati ingegneristico alle esigenze reali di fabbrica e pianificazione materiali.
+  </p>
+</DeepDive>

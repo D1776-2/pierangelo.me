@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 750" fill="none">
+  <rect width="1200" height="750" fill="#121121"/>
+  <defs>
+    <pattern id="g2" width="48" height="48" patternUnits="userSpaceOnUse">
+      <path d="M 48 0 L 0 0 0 48" stroke="#282342" stroke-width="1"/>
+    </pattern>
+    <radialGradient id="glow2" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#8B5CF6" stop-opacity="0.32"/>
+      <stop offset="100%" stop-color="#121121" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <rect width="1200" height="750" fill="url(#g2)"/>
+  <rect width="1200" height="750" fill="url(#glow2)"/>
+  <!-- Connection nodes -->
+  <line x1="330" y1="375" x2="510" y2="375" stroke="#A78BFA" stroke-width="3" stroke-dasharray="8 8"/>
+  <line x1="690" y1="375" x2="870" y2="375" stroke="#60A5FA" stroke-width="3" stroke-dasharray="8 8"/>
+  <rect x="90" y="290" width="240" height="170" rx="20" fill="#1D1A33" fill-opacity="0.88" stroke="#C4B5FD" stroke-opacity="0.45"/>
+  <text x="120" y="340" fill="#C4B5FD" font-family="monospace" font-size="14">01 // LLM CLIENT</text>
+  <text x="120" y="382" fill="#F8FAFC" font-family="system-ui, sans-serif" font-size="24" font-weight="600">Prompt &amp; Tools</text>
+  <text x="120" y="420" fill="#94A3B8" font-family="monospace" font-size="13">ChatGPT / Codex</text>
+
+  <rect x="470" y="265" width="260" height="220" rx="24" fill="#231D42" fill-opacity="0.92" stroke="#A78BFA" stroke-width="2"/>
+  <text x="502" y="318" fill="#A78BFA" font-family="monospace" font-size="14">02 // MCP BRIDGE</text>
+  <text x="502" y="362" fill="#FFFFFF" font-family="system-ui, sans-serif" font-size="26" font-weight="700">C# / .NET Server</text>
+  <text x="502" y="400" fill="#CBD5E1" font-family="monospace" font-size="13">JSON-RPC 2.0 · stdio</text>
+  <text x="502" y="426" fill="#CBD5E1" font-family="monospace" font-size="13">Secure Tunnel · DPAPI</text>
+  <text x="502" y="454" fill="#34D399" font-family="monospace" font-size="13">48/48 VERIFICATIONS PASS</text>
+
+  <rect x="870" y="290" width="240" height="170" rx="20" fill="#162135" fill-opacity="0.88" stroke="#60A5FA" stroke-opacity="0.45"/>
+  <text x="900" y="340" fill="#93C5FD" font-family="monospace" font-size="14">03 // NATIVE CAD</text>
+  <text x="900" y="382" fill="#F8FAFC" font-family="system-ui, sans-serif" font-size="24" font-weight="600">Inventor API</text>
+  <text x="900" y="420" fill="#94A3B8" font-family="monospace" font-size="13">COM Interop · .ipt/.iam</text>
+</svg>

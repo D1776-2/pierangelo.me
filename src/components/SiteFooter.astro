@@ -1,0 +1,37 @@
+---
+import { CV_DATA } from '../data/cv';
+import { getLocalizedPath, UI, type Locale } from '../i18n/ui';
+
+interface Props {
+  locale: Locale;
+}
+
+const { locale } = Astro.props;
+const t = UI[locale];
+const cv = CV_DATA[locale];
+const year = new Date().getFullYear();
+---
+
+<footer class="site-footer">
+  <div class="container">
+    <div class="site-footer__inner">
+      <div>
+        <p style="font-weight: 650; margin-block-end: 0.25rem;">
+          {cv.name} · <span class="mono muted" style="font-size: 0.85em;">pierangelo.me</span>
+        </p>
+        <p class="muted" style="font-size: var(--text-sm);">{t.footer.tagline}</p>
+        <p class="mono muted" style="font-size: var(--text-xs); margin-block-start: 0.35rem;">
+          {t.footer.privacy} · © {year}
+        </p>
+      </div>
+
+      <div class="site-footer__links">
+        <a href={`mailto:${cv.email}`}>{cv.email}</a>
+        <a href={cv.linkedin} target="_blank" rel="noopener noreferrer">LinkedIn</a>
+        <a href={cv.github} target="_blank" rel="noopener noreferrer">GitHub</a>
+        <a href={getLocalizedPath(locale, 'projects')}>{t.nav.projects}</a>
+        <a href={getLocalizedPath(locale, 'cv')}>{t.nav.cv}</a>
+      </div>
+    </div>
+  </div>
+</footer>

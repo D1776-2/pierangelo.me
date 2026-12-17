@@ -1,0 +1,27 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+---
+
+<BaseLayout
+  locale="it"
+  title="404 — Pagina non trovata"
+  description="La pagina richiesta non è disponibile su pierangelo.me."
+  currentRoute="home"
+  alternatePath="/en/"
+>
+  <section class="section">
+    <div class="container">
+      <div class="editorial-card stack" style="max-inline-size: 40rem; margin-inline: auto; text-align: center; align-items: center; padding: clamp(2rem, 4vw, 3.5rem);">
+        <span class="eyebrow">ERROR // 404</span>
+        <h1 style="font-size: var(--text-3xl);">Pagina non trovata</h1>
+        <p class="muted" style="max-inline-size: 30rem;">
+          Il link richiesto non esiste o è stato spostato. / The requested page does not exist or has moved.
+        </p>
+        <div style="display: flex; flex-wrap: wrap; gap: 0.75rem; justify-content: center; margin-block-start: 0.5rem;">
+          <a class="btn btn--primary" href="/">Torna alla Home (IT)</a>
+          <a class="btn btn--secondary" href="/en/">Go to Home (EN)</a>
+        </div>
+      </div>
+    </div>
+  </section>
+</BaseLayout>

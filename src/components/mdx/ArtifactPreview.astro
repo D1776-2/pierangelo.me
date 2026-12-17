@@ -1,0 +1,99 @@
+---
+interface Props {
+  title: string;
+  format: string;
+  summary: string;
+  src?: string;
+  alt?: string;
+  meta?: string[];
+}
+
+const { title, format, summary, src, alt, meta = [] } = Astro.props;
+const isEn = Astro.url.pathname.startsWith('/en/');
+const inspectLabel = isEn ? 'Inspect preview ↗' : 'Ispeziona anteprima ↗';
+const openAriaPrefix = isEn ? 'Open document preview' : 'Apri anteprima documento';
+---
+
+<figure class="artifact-preview editorial-card">
+  <div class="artifact-preview__info">
+    <div style="display: flex; align-items: center; gap: 0.5rem; flex-wrap: wrap;">
+      <span class="pill-tag">{format}</span>
+      {meta.map((m) => (
+        <span class="mono muted" style="font-size: 0.72rem;">{m}</span>
+      ))}
+    </div>
+    <h4 style="font-size: var(--text-lg);">{title}</h4>
+    <p class="muted" style="font-size: var(--text-sm); line-height: 1.6;">{summary}</p>
+    {src && (
+      <button
+        type="button"
+        class="btn btn--secondary"
+        style="justify-self: start; padding: 0.5rem 0.95rem; font-size: var(--text-xs);"
+        data-lightbox-src={src}
+        data-lightbox-kind="image"
+        data-lightbox-alt={alt ?? title}
+        data-lightbox-title={`${format} · ${title}`}
+        data-lightbox-caption={summary}
+      >
+        {inspectLabel}
+      </button>
+    )}
+  </div>
+
+  {src && (
+    <button
+      type="button"
+      class="artifact-preview__thumb"
+      data-lightbox-src={src}
+      data-lightbox-kind="image"
+      data-lightbox-alt={alt ?? title}
+      data-lightbox-title={`${format} · ${title}`}
+      data-lightbox-caption={summary}
+      aria-label={`${openAriaPrefix}: ${title}`}
+    >
+      <img src={src} alt={alt ?? title} loading="lazy" decoding="async" />
+    </button>
+  )}
+</figure>
+
+<style>
+  .artifact-preview {
+    container-type: inline-size;
+    margin-block: var(--space-8);
+    display: grid;
+    grid-template-columns: minmax(0, 1.25fr) minmax(0, 0.85fr);
+    gap: var(--space-6);
+    align-items: center;
+  }
+
+  .artifact-preview__info {
+    display: grid;
+    gap: var(--space-3);
+  }
+
+  .artifact-preview__thumb {
+    display: block;
+    border-radius: var(--radius-md);
+    overflow: hidden;
+    border: 1px solid var(--color-border);
+    background: var(--color-surface-subtle);
+    cursor: zoom-in;
+    transition: border-color 0.2s ease;
+
+    &:hover {
+      border-color: var(--color-accent);
+    }
+  }
+
+  .artifact-preview__thumb img {
+    inline-size: 100%;
+    aspect-ratio: 4 / 3;
+    object-fit: cover;
+  }
+
+  @container (max-width: 38rem) {
+    .artifact-preview {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>

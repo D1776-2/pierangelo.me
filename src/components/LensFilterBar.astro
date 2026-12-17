@@ -1,0 +1,117 @@
+---
+import { UI, type Locale, type Pillar } from '../i18n/ui';
+
+interface Props {
+  locale: Locale;
+  targetSelector?: string;
+}
+
+const { locale, targetSelector = '[data-project-card]' } = Astro.props;
+const t = UI[locale];
+
+const lenses: { key: 'all' | Pillar; label: string }[] = [
+  { key: 'all', label: t.lenses.all },
+  { key: 'martech', label: t.lenses.martech },
+  { key: 'growth', label: t.lenses.growth },
+  { key: 'automation', label: t.lenses.automation },
+];
+---
+
+<search aria-label={t.lenses.heading} class="lens-bar-wrap" data-lens-root data-target={targetSelector}>
+  <div class="lens-bar glass-pill" role="group" aria-label={t.lenses.heading}>
+    {lenses.map((lens, idx) => (
+      <button
+        type="button"
+        class="glass-control"
+        data-lens-btn={lens.key}
+        aria-pressed={idx === 0 ? 'true' : 'false'}
+      >
+        {lens.key !== 'all' && <span class="lens-dot" data-pillar={lens.key} aria-hidden="true"></span>}
+        <span>{lens.label}</span>
+      </button>
+    ))}
+  </div>
+</search>
+
+<style>
+  .lens-bar-wrap {
+    display: flex;
+    justify-content: flex-start;
+  }
+
+  .lens-bar {
+    display: inline-flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.25rem;
+    padding: 0.35rem;
+  }
+
+  .lens-dot {
+    inline-size: 0.48rem;
+    block-size: 0.48rem;
+    border-radius: 50%;
+    flex-shrink: 0;
+  }
+
+  .lens-dot[data-pillar='martech'] {
+    background: var(--color-pillar-martech);
+  }
+  .lens-dot[data-pillar='growth'] {
+    background: var(--color-pillar-growth);
+  }
+  .lens-dot[data-pillar='automation'] {
+    background: var(--color-pillar-automation);
+  }
+</style>
+
+<script>
+  const roots = document.querySelectorAll<HTMLElement>('[data-lens-root]');
+  roots.forEach((root) => {
+    const selector = root.dataset.target ?? '[data-project-card]';
+    const buttons = Array.from(root.querySelectorAll<HTMLButtonElement>('[data-lens-btn]'));
+    const cards = Array.from(document.querySelectorAll<HTMLElement>(selector));
+    const emptyState = document.querySelector<HTMLElement>('[data-filter-empty]');
+
+    const applyFocus = (focus: string, syncUrl = true) => {
+      const valid = ['all', 'martech', 'growth', 'automation'].includes(focus) ? focus : 'all';
+      buttons.forEach((btn) => {
+        btn.setAttribute('aria-pressed', btn.dataset.lensBtn === valid ? 'true' : 'false');
+      });
+
+      let visibleCount = 0;
+      cards.forEach((card) => {
+        const pillars = (card.dataset.pillars ?? '').split(',');
+        const show = valid === 'all' || pillars.includes(valid);
+        card.hidden = !show;
+        if (show) visibleCount += 1;
+      });
+
+      if (emptyState) {
+        emptyState.hidden = visibleCount > 0;
+      }
+
+      if (syncUrl) {
+        const url = new URL(window.location.href);
+        if (valid === 'all') {
+          url.searchParams.delete('focus');
+        } else {
+          url.searchParams.set('focus', valid);
+        }
+        window.history.replaceState({}, '', url);
+      }
+    };
+
+    buttons.forEach((btn) => {
+      btn.addEventListener('click', () => {
+        applyFocus(btn.dataset.lensBtn ?? 'all', true);
+      });
+    });
+
+    // Honor deep-linked ?focus=... from tailored CVs
+    const initial = new URLSearchParams(window.location.search).get('focus');
+    if (initial) {
+      applyFocus(initial, false);
+    }
+  });
+</script>

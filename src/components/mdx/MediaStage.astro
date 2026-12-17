@@ -1,0 +1,157 @@
+---
+export interface MediaStageItem {
+  src: string;
+  alt: string;
+  caption?: string;
+  title?: string;
+  tag?: string;
+  aspect?: '16/10' | '16/9' | '4/3' | '1/1' | 'auto';
+  featured?: boolean;
+}
+
+interface Props {
+  items: MediaStageItem[];
+  layout?: 'single' | 'split' | 'bento';
+  caption?: string;
+}
+
+const { items, layout = items.length === 1 ? 'single' : 'split', caption } = Astro.props;
+const isEn = Astro.url.pathname.startsWith('/en/');
+const expandPrefix = isEn ? 'Expand image' : 'Espandi immagine';
+---
+
+<figure class="media-stage">
+  <div class:list={['media-stage__grid', `media-stage__grid--${layout}`]}>
+    {items.map((item) => (
+      <div class:list={['media-stage__item', item.featured && 'media-stage__item--featured']}>
+        <button
+          type="button"
+          class="media-stage__trigger"
+          data-lightbox-src={item.src}
+          data-lightbox-kind="image"
+          data-lightbox-alt={item.alt}
+          data-lightbox-title={item.title ?? item.tag ?? item.alt}
+          data-lightbox-caption={item.caption ?? ''}
+          aria-label={`${expandPrefix}: ${item.alt}`}
+        >
+          <div class="media-stage__frame" style={item.aspect && item.aspect !== 'auto' ? `aspect-ratio: ${item.aspect};` : undefined}>
+            <img src={item.src} alt={item.alt} loading="lazy" decoding="async" />
+          </div>
+          {item.tag && <span class="media-stage__tag glass-pill">{item.tag}</span>}
+          <span class="media-stage__zoom glass-pill" aria-hidden="true">
+            <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7" />
+            </svg>
+          </span>
+        </button>
+        {item.caption && <p class="media-stage__item-caption">{item.caption}</p>}
+      </div>
+    ))}
+  </div>
+  {caption && <figcaption class="media-stage__caption">{caption}</figcaption>}
+</figure>
+
+<style>
+  .media-stage {
+    container-type: inline-size;
+    margin-block: var(--space-8);
+    display: grid;
+    gap: var(--space-3);
+  }
+
+  .media-stage__grid {
+    display: grid;
+    gap: var(--space-4);
+  }
+
+  .media-stage__grid--split {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .media-stage__grid--bento {
+    grid-template-columns: repeat(12, minmax(0, 1fr));
+  }
+
+  .media-stage__grid--bento .media-stage__item {
+    grid-column: span 6;
+  }
+
+  .media-stage__grid--bento .media-stage__item--featured {
+    grid-column: span 12;
+  }
+
+  @container (max-width: 38rem) {
+    .media-stage__grid--split,
+    .media-stage__grid--bento {
+      grid-template-columns: 1fr;
+    }
+
+    .media-stage__grid--bento .media-stage__item,
+    .media-stage__grid--bento .media-stage__item--featured {
+      grid-column: auto;
+    }
+  }
+
+  .media-stage__item {
+    display: grid;
+    gap: 0.5rem;
+    align-content: start;
+  }
+
+  .media-stage__trigger {
+    position: relative;
+    display: block;
+    inline-size: 100%;
+    border-radius: var(--radius-md);
+    overflow: hidden;
+    border: 1px solid var(--color-border);
+    background: var(--color-surface);
+    cursor: zoom-in;
+    text-align: start;
+    transition: border-color 0.2s ease, transform 0.2s ease;
+
+    &:hover {
+      border-color: var(--color-accent);
+    }
+  }
+
+  .media-stage__frame {
+    inline-size: 100%;
+    overflow: hidden;
+    background: var(--color-surface-subtle);
+  }
+
+  .media-stage__frame img {
+    inline-size: 100%;
+    block-size: 100%;
+    object-fit: cover;
+  }
+
+  .media-stage__tag {
+    position: absolute;
+    inset-block-start: var(--space-3);
+    inset-inline-start: var(--space-3);
+    padding: 0.24rem 0.6rem;
+    font-family: var(--font-mono);
+    font-size: 0.68rem;
+    color: var(--color-ink);
+  }
+
+  .media-stage__zoom {
+    position: absolute;
+    inset-block-end: var(--space-3);
+    inset-inline-end: var(--space-3);
+    inline-size: 2rem;
+    block-size: 2rem;
+    display: grid;
+    place-items: center;
+    color: var(--color-ink);
+  }
+
+  .media-stage__item-caption,
+  .media-stage__caption {
+    font-size: var(--text-xs);
+    color: var(--color-ink-muted);
+    line-height: 1.5;
+  }
+</style>

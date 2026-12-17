@@ -1,0 +1,225 @@
+---
+import { render, type CollectionEntry } from 'astro:content';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import MetricStrip from '../components/mdx/MetricStrip.astro';
+import MediaStage from '../components/mdx/MediaStage.astro';
+import VideoDemo from '../components/mdx/VideoDemo.astro';
+import ArchitectureFlow from '../components/mdx/ArchitectureFlow.astro';
+import CompareView from '../components/mdx/CompareView.astro';
+import ArtifactPreview from '../components/mdx/ArtifactPreview.astro';
+import TechStack from '../components/mdx/TechStack.astro';
+import DeepDive from '../components/mdx/DeepDive.astro';
+import ConfidentialityBadge from '../components/mdx/ConfidentialityBadge.astro';
+import { getLocalizedPath, UI, type Locale } from '../i18n/ui';
+
+interface Props {
+  project: CollectionEntry<'projects'>;
+  locale: Locale;
+}
+
+const { project, locale } = Astro.props;
+const { data } = project;
+const { Content } = await render(project);
+const t = UI[locale];
+const otherLocale: Locale = locale === 'it' ? 'en' : 'it';
+
+const mdxComponents = {
+  MetricStrip,
+  MediaStage,
+  VideoDemo,
+  ArchitectureFlow,
+  CompareView,
+  ArtifactPreview,
+  TechStack,
+  DeepDive,
+  ConfidentialityBadge,
+};
+
+const creativeWorkLd = {
+  '@context': 'https://schema.org',
+  '@type': 'CreativeWork',
+  name: data.title,
+  description: data.summary,
+  inLanguage: locale,
+  author: {
+    '@type': 'Person',
+    name: 'Pierangelo Sabatino',
+    url: 'https://pierangelo.me',
+  },
+  keywords: data.stack.join(', '),
+};
+---
+
+<BaseLayout
+  locale={locale}
+  title={data.title}
+  description={data.summary}
+  currentRoute="projects"
+  alternatePath={getLocalizedPath(otherLocale, 'projects', data.translationSlug)}
+  showScrollProgress={true}
+  jsonLd={creativeWorkLd}
+>
+  <article class="section case-study">
+    <div class="container">
+      <div class="case-study__top">
+        <a class="glass-control" href={getLocalizedPath(locale, 'projects')} style="justify-self: start;">
+          ← {t.projects.backToProjects}
+        </a>
+
+        <div class="case-study__header-grid">
+          <div class="stack" style="--stack-gap: 1rem;">
+            <div style="display: flex; flex-wrap: wrap; gap: 0.45rem;">
+              {data.pillars.map((pillar) => (
+                <span class="pill-tag" data-pillar={pillar}>{t.pillars[pillar].label}</span>
+              ))}
+              <span class="pill-tag">{data.status}</span>
+            </div>
+
+            <h1 class="case-study__title">{data.title}</h1>
+            <p class="case-study__subtitle">{data.subtitle}</p>
+          </div>
+
+          <aside class="editorial-card case-study__spec">
+            <dl class="spec-grid">
+              <div>
+                <dt>{t.projects.roleLabel}</dt>
+                <dd>{data.role}</dd>
+              </div>
+              <div>
+                <dt>{t.projects.contextLabel}</dt>
+                <dd>{data.context}</dd>
+              </div>
+              <div>
+                <dt>{t.projects.periodLabel}</dt>
+                <dd>{data.period}</dd>
+              </div>
+              <div>
+                <dt>{t.projects.statusLabel}</dt>
+                <dd>{data.status}</dd>
+              </div>
+            </dl>
+          </aside>
+        </div>
+
+        <MetricStrip items={data.metrics} />
+
+        <div class="case-study__cover">
+          <button
+            type="button"
+            class="case-study__cover-btn"
+            data-lightbox-src={data.coverImage}
+            data-lightbox-kind="image"
+            data-lightbox-alt={data.coverAlt}
+            data-lightbox-title={data.title}
+            data-lightbox-caption={data.coverAlt}
+            aria-label={`${t.projects.lightboxZoomHint}: ${data.title}`}
+          >
+            <img
+              src={data.coverImage}
+              alt={data.coverAlt}
+              width="1200"
+              height="675"
+              fetchpriority="high"
+            />
+            <span class="case-study__cover-badge glass-pill">
+              {t.projects.lightboxZoomHint} ↗
+            </span>
+          </button>
+        </div>
+
+        <TechStack items={data.stack} locale={locale} heading={t.projects.stackHeading} />
+
+        <ConfidentialityBadge locale={locale} level={data.confidentialityLevel} />
+      </div>
+    </div>
+
+    <div class="container-narrow prose case-study__body">
+      <Content components={mdxComponents} />
+    </div>
+  </article>
+</BaseLayout>
+
+<style>
+  .case-study__top {
+    display: grid;
+    gap: var(--space-6);
+    margin-block-end: var(--space-12);
+  }
+
+  .case-study__header-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1.4fr) minmax(0, 0.8fr);
+    gap: var(--space-8);
+    align-items: start;
+  }
+
+  .case-study__title {
+    font-size: var(--text-3xl);
+    line-height: 1.1;
+  }
+
+  .case-study__subtitle {
+    font-size: var(--text-lg);
+    color: var(--color-ink-muted);
+    line-height: 1.6;
+  }
+
+  .spec-grid {
+    display: grid;
+    gap: var(--space-3);
+    font-size: var(--text-sm);
+  }
+
+  .spec-grid dt {
+    font-family: var(--font-mono);
+    font-size: 0.7rem;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    color: var(--color-ink-faint);
+  }
+
+  .spec-grid dd {
+    font-weight: 550;
+    color: var(--color-ink);
+  }
+
+  .case-study__cover {
+    border-radius: var(--radius-lg);
+    overflow: hidden;
+    border: 1px solid var(--color-border);
+    background: var(--color-surface);
+  }
+
+  .case-study__cover-btn {
+    position: relative;
+    display: block;
+    inline-size: 100%;
+    cursor: zoom-in;
+  }
+
+  .case-study__cover-btn img {
+    inline-size: 100%;
+    aspect-ratio: 16 / 9;
+    object-fit: cover;
+  }
+
+  .case-study__cover-badge {
+    position: absolute;
+    inset-block-end: var(--space-4);
+    inset-inline-end: var(--space-4);
+    padding: 0.35rem 0.8rem;
+    font-family: var(--font-mono);
+    font-size: var(--text-xs);
+    color: var(--color-ink);
+  }
+
+  .case-study__body {
+    padding-block-start: var(--space-4);
+  }
+
+  @media (max-width: 56rem) {
+    .case-study__header-grid {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>

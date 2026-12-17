@@ -1,0 +1,94 @@
+---
+title: 'Automated STEP Technical Manuals & AI-Ready Design System'
+subtitle: 'Digital publishing and brand governance ecosystem: automated corporate PDF manuals generated from 3D STEP models (FreeCAD, VTK, Playwright) governed by a centralized AI-ready Design System v1.0.'
+summary: 'Automated publishing pipeline turning 7 3D STEP models into 4 PDF manuals (27 pages) paired with a centralized v1.0 Design System (14-page manual, CSS/SVG kit, and AGENTS.md) reused automatically across internal tools and PDFs.'
+locale: 'en'
+slug: 'automated-technical-manuals-step'
+translationSlug: 'pipeline-manuali-tecnici-step'
+order: 5
+featured: true
+pillars: ['martech', 'automation']
+role: 'MarTech, Design Ops & Publishing Automation Lead'
+context: 'Technical Marketing · Content Operations & Brand Governance'
+period: '2026'
+status: 'Design System v1.0 · 4 Manuals Rev. 00'
+confidentialityLevel: 'sanitized'
+coverImage: '/media/covers/automated-manuals.svg'
+coverAlt: 'Pipeline overview converting 3D STEP files into corporate PDF technical manuals governed by a centralized AI-ready Design System'
+mediaTypes: ['Architecture', 'PDF Preview', 'Design Ops']
+metrics:
+  - value: '4 / 27'
+    label: 'PDF manuals & pages'
+    note: 'Auto-generated from 7 verified 3D STEP models'
+  - value: 'v1.0'
+    label: 'AI-Ready Design System'
+    note: '14-page manual + CSS/HTML/SVG + AGENTS.md'
+  - value: '100%'
+    label: 'Cross-tool consistency'
+    note: 'Shared identity across web tools, manuals & reports'
+stack:
+  - 'FreeCAD / VTK'
+  - 'Playwright'
+  - 'Design System & AGENTS.md'
+  - 'Python / PySide6'
+  - 'Astro & Cloudflare Pages'
+---
+
+## Context: Publishing & Governing Brand Identity at Code Speed
+
+Maintaining technical documentation and internal software interfaces manually creates two recurring bottlenecks: hours of repetitive desktop typesetting whenever CAD dimensions change, and gradual visual drift across PDFs, web tools, and corporate reports.
+
+The solution combines **two integrated pillars**: an **Automated Technical Publishing pipeline from 3D STEP files** and a **centralized AI-ready Design System (v1.0)** consumed automatically by both engineers and AI coding agents.
+
+## How the Unified Pipeline Works
+
+<ArchitectureFlow
+  title="Single Source of Truth: AI-Ready Design System + 3D STEP Geometry"
+  subtitle="Centralized brand tokens and programmatically extracted CAD geometry converge into print-ready PDF manuals and consistent web interfaces."
+  nodes={[
+    {
+      step: '01',
+      title: 'Design System v1.0 (AI-Ready)',
+      layer: 'Design Ops',
+      detail: 'Central Markdown spec, CSS/HTML library, SVG assets, corporate fonts, shared AGENTS.md rules, and a 14-page manual.',
+      output: 'Machine-readable brand standard',
+    },
+    {
+      step: '02',
+      title: 'STEP Parsing & VTK Views',
+      layer: 'Python / FreeCAD',
+      detail: 'Automated extraction of footprints and components from 7 STEP models plus orthographic rendering via VTK/Pillow.',
+      output: 'Uniform technical visuals',
+    },
+    {
+      step: '03',
+      title: 'Web-to-Print Layout',
+      layer: 'HTML / CSS',
+      detail: 'Programmatic assembly of drawings, BOM tables, SVG pictograms, and maintenance schedules using Design System tokens.',
+      output: 'Corporate HTML documents',
+    },
+    {
+      step: '04',
+      title: 'PDF Export & Visual QA',
+      layer: 'Playwright / Poppler',
+      detail: 'Headless Chromium PDF typesetting with automated verification of margins, page breaks, and layout overflow.',
+      output: '4 Rev. 00 manuals (27 pages)',
+    },
+  ]}
+/>
+
+## Document Output & Governance Preview
+
+<ArtifactPreview
+  title="Automated HTML/CSS + Playwright Typesetting Governed by Design System v1.0"
+  format="AUTOMATED PDF + KIT"
+  summary="Conceptual preview of the publishing stack combining VTK orthographic drawings, structured technical tables, and automated pagination QA—backed by the same 14-page Design System kit (CSS/SVG + AGENTS.md) powering internal web tools and PDF reports."
+  src="/media/covers/automated-manuals.svg"
+  meta={['27 pages Rev. 00', '14-page DS Manual', 'AGENTS.md']}
+/>
+
+<DeepDive title="Why an AI-ready Design System (AGENTS.md) accelerates delivery">
+  <p>
+    Distributing the Design System not just as a 14-page PDF guide but also as a <strong>CSS/HTML library plus structured <code>AGENTS.md</code> directives</strong> enables AI-assisted development workflows to inherit corporate colors, typography, headers, and PDF print styling automatically on every new internal tool.
+  </p>
+</DeepDive>

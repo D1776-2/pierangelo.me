@@ -1,0 +1,187 @@
+@layer tokens {
+  :root {
+    /* Typography */
+    --font-sans: 'Plus Jakarta Sans Variable', 'Plus Jakarta Sans', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+    --font-mono: 'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+
+    /* Type scale (fluid editorial) */
+    --text-xs: 0.75rem;
+    --text-sm: 0.875rem;
+    --text-base: 1rem;
+    --text-lg: 1.125rem;
+    --text-xl: clamp(1.25rem, 1.1rem + 0.5vw, 1.5rem);
+    --text-2xl: clamp(1.5rem, 1.25rem + 1vw, 2.125rem);
+    --text-3xl: clamp(2rem, 1.5rem + 2vw, 3.125rem);
+    --text-hero: clamp(2.35rem, 1.7rem + 2.8vw, 4.1rem);
+
+    /* Spacing & Layout */
+    --space-1: 0.25rem;
+    --space-2: 0.5rem;
+    --space-3: 0.75rem;
+    --space-4: 1rem;
+    --space-5: 1.25rem;
+    --space-6: 1.5rem;
+    --space-8: 2rem;
+    --space-10: 2.5rem;
+    --space-12: 3rem;
+    --space-16: 4rem;
+    --space-20: 5rem;
+    --space-24: 6rem;
+
+    --container-max: 74rem;
+    --prose-max: 48rem;
+
+    /* Radii */
+    --radius-sm: 0.5rem;
+    --radius-md: 0.875rem;
+    --radius-lg: 1.375rem;
+    --radius-xl: 1.75rem;
+    --radius-pill: 9999px;
+
+    /* Raw palette tokens (OKLCH) */
+    --canvas-light: oklch(97.8% 0.004 250);
+    --canvas-dark: oklch(13.5% 0.014 255);
+
+    --surface-light: oklch(99.8% 0.002 250);
+    --surface-dark: oklch(17.8% 0.016 255);
+
+    --surface-subtle-light: oklch(95.2% 0.007 250);
+    --surface-subtle-dark: oklch(21.5% 0.017 255);
+
+    --border-light: oklch(88.5% 0.01 250);
+    --border-dark: oklch(28% 0.018 255);
+
+    --border-strong-light: oklch(78% 0.014 250);
+    --border-strong-dark: oklch(38% 0.02 255);
+
+    --ink-light: oklch(18% 0.018 255);
+    --ink-dark: oklch(95% 0.006 250);
+
+    --ink-muted-light: oklch(43% 0.016 255);
+    --ink-muted-dark: oklch(71% 0.012 250);
+
+    --ink-faint-light: oklch(56% 0.012 255);
+    --ink-faint-dark: oklch(56% 0.012 255);
+
+    /* Accent & Pillar tokens */
+    --accent-light: oklch(46% 0.175 255);
+    --accent-dark: oklch(73% 0.145 245);
+
+    --accent-soft-light: oklch(94% 0.032 252);
+    --accent-soft-dark: oklch(25% 0.055 252);
+
+    --accent-ink-light: oklch(99% 0.003 250);
+    --accent-ink-dark: oklch(14% 0.02 255);
+
+    /* Pillar colors */
+    --pillar-martech-light: oklch(46% 0.175 255);
+    --pillar-martech-dark: oklch(74% 0.14 248);
+
+    --pillar-growth-light: oklch(46% 0.135 162);
+    --pillar-growth-dark: oklch(74% 0.135 162);
+
+    --pillar-automation-light: oklch(47% 0.165 295);
+    --pillar-automation-dark: oklch(75% 0.14 295);
+
+    /* Glass tokens */
+    --glass-bg-light: oklch(99.2% 0.004 250 / 0.68);
+    --glass-bg-dark: oklch(20% 0.018 255 / 0.62);
+
+    --glass-bg-strong-light: oklch(99.5% 0.003 250 / 0.84);
+    --glass-bg-strong-dark: oklch(19% 0.018 255 / 0.82);
+
+    --glass-border-light: oklch(100% 0 0 / 0.72);
+    --glass-border-dark: oklch(100% 0 0 / 0.14);
+
+    --glass-rim-light: oklch(52% 0.03 250 / 0.14);
+    --glass-rim-dark: oklch(100% 0 0 / 0.09);
+
+    --glass-specular-light: oklch(100% 0 0 / 0.85);
+    --glass-specular-dark: oklch(100% 0 0 / 0.22);
+
+    --glass-shadow-light: 0 10px 32px -12px oklch(22% 0.03 255 / 0.14), 0 2px 6px -2px oklch(22% 0.03 255 / 0.07);
+    --glass-shadow-dark: 0 14px 36px -12px oklch(0% 0 0 / 0.55), 0 2px 8px -2px oklch(0% 0 0 / 0.35);
+
+    /* Semantic defaults (fallback for browsers without light-dark()) */
+    --color-canvas: var(--canvas-light);
+    --color-surface: var(--surface-light);
+    --color-surface-subtle: var(--surface-subtle-light);
+    --color-border: var(--border-light);
+    --color-border-strong: var(--border-strong-light);
+    --color-ink: var(--ink-light);
+    --color-ink-muted: var(--ink-muted-light);
+    --color-ink-faint: var(--ink-faint-light);
+    --color-accent: var(--accent-light);
+    --color-accent-soft: var(--accent-soft-light);
+    --color-accent-ink: var(--accent-ink-light);
+    --color-pillar-martech: var(--pillar-martech-light);
+    --color-pillar-growth: var(--pillar-growth-light);
+    --color-pillar-automation: var(--pillar-automation-light);
+    --color-glass-bg: var(--glass-bg-light);
+    --color-glass-bg-strong: var(--glass-bg-strong-light);
+    --color-glass-border: var(--glass-border-light);
+    --color-glass-rim: var(--glass-rim-light);
+    --color-glass-specular: var(--glass-specular-light);
+    --shadow-glass: var(--glass-shadow-light);
+
+    @media (prefers-color-scheme: dark) {
+      --color-canvas: var(--canvas-dark);
+      --color-surface: var(--surface-dark);
+      --color-surface-subtle: var(--surface-subtle-dark);
+      --color-border: var(--border-dark);
+      --color-border-strong: var(--border-strong-dark);
+      --color-ink: var(--ink-dark);
+      --color-ink-muted: var(--ink-muted-dark);
+      --color-ink-faint: var(--ink-faint-dark);
+      --color-accent: var(--accent-dark);
+      --color-accent-soft: var(--accent-soft-dark);
+      --color-accent-ink: var(--accent-ink-dark);
+      --color-pillar-martech: var(--pillar-martech-dark);
+      --color-pillar-growth: var(--pillar-growth-dark);
+      --color-pillar-automation: var(--pillar-automation-dark);
+      --color-glass-bg: var(--glass-bg-dark);
+      --color-glass-bg-strong: var(--glass-bg-strong-dark);
+      --color-glass-border: var(--glass-border-dark);
+      --color-glass-rim: var(--glass-rim-dark);
+      --color-glass-specular: var(--glass-specular-dark);
+      --shadow-glass: var(--glass-shadow-dark);
+    }
+
+    @supports (color: light-dark(white, black)) {
+      --color-canvas: light-dark(var(--canvas-light), var(--canvas-dark));
+      --color-surface: light-dark(var(--surface-light), var(--surface-dark));
+      --color-surface-subtle: light-dark(var(--surface-subtle-light), var(--surface-subtle-dark));
+      --color-border: light-dark(var(--border-light), var(--border-dark));
+      --color-border-strong: light-dark(var(--border-strong-light), var(--border-strong-dark));
+      --color-ink: light-dark(var(--ink-light), var(--ink-dark));
+      --color-ink-muted: light-dark(var(--ink-muted-light), var(--ink-muted-dark));
+      --color-ink-faint: light-dark(var(--ink-faint-light), var(--ink-faint-dark));
+      --color-accent: light-dark(var(--accent-light), var(--accent-dark));
+      --color-accent-soft: light-dark(var(--accent-soft-light), var(--accent-soft-dark));
+      --color-accent-ink: light-dark(var(--accent-ink-light), var(--accent-ink-dark));
+      --color-pillar-martech: light-dark(var(--pillar-martech-light), var(--pillar-martech-dark));
+      --color-pillar-growth: light-dark(var(--pillar-growth-light), var(--pillar-growth-dark));
+      --color-pillar-automation: light-dark(var(--pillar-automation-light), var(--pillar-automation-dark));
+      --color-glass-bg: light-dark(var(--glass-bg-light), var(--glass-bg-dark));
+      --color-glass-bg-strong: light-dark(var(--glass-bg-strong-light), var(--glass-bg-strong-dark));
+      --color-glass-border: light-dark(var(--glass-border-light), var(--glass-border-dark));
+      --color-glass-rim: light-dark(var(--glass-rim-light), var(--glass-rim-dark));
+      --color-glass-specular: light-dark(var(--glass-specular-light), var(--glass-specular-dark));
+    }
+
+    /* Native color-scheme following system preference & meta override */
+    color-scheme: light dark;
+    accent-color: var(--color-accent);
+    interpolate-size: allow-keywords;
+
+    &:has(> head > meta[name='color-scheme'][content='dark']) {
+      color-scheme: dark;
+      --shadow-glass: var(--glass-shadow-dark);
+    }
+
+    &:has(> head > meta[name='color-scheme'][content='light']) {
+      color-scheme: light;
+      --shadow-glass: var(--glass-shadow-light);
+    }
+  }
+}

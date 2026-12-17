@@ -1,0 +1,316 @@
+---
+import { getCollection } from 'astro:content';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { CV_DATA } from '../data/cv';
+import { getLocalizedPath, UI, type Locale } from '../i18n/ui';
+
+interface Props {
+  locale: Locale;
+}
+
+const { locale } = Astro.props;
+const t = UI[locale];
+const cv = CV_DATA[locale];
+const otherLocale: Locale = locale === 'it' ? 'en' : 'it';
+
+const localeProjects = await getCollection('projects', (entry) => entry.data.locale === locale);
+const projectBySlug = new Map(localeProjects.map((p) => [p.data.slug, p]));
+const pdfFilename = locale === 'it' ? 'Pierangelo_Sabatino_CV_IT_2p.pdf' : 'Pierangelo_Sabatino_CV_EN_2p.pdf';
+const otherPdfFilename = locale === 'it' ? 'Pierangelo_Sabatino_CV_EN_2p.pdf' : 'Pierangelo_Sabatino_CV_IT_2p.pdf';
+const pdfHref = `/cv/${pdfFilename}`;
+const otherPdfHref = `/cv/${otherPdfFilename}`;
+---
+
+<BaseLayout
+  locale={locale}
+  title={t.nav.cv}
+  description={cv.summary}
+  currentRoute="cv"
+  alternatePath={getLocalizedPath(otherLocale, 'cv')}
+  showScrollProgress={true}
+>
+  <section class="section">
+    <div class="container stack" style="--stack-gap: 3rem;">
+      <header class="cv-head">
+        <div class="stack" style="--stack-gap: 0.75rem; max-inline-size: 46rem;">
+          <span class="eyebrow">{t.cv.eyebrow}</span>
+          <h1 style="font-size: var(--text-3xl);">{cv.name}</h1>
+          <p class="mono" style="font-size: var(--text-sm); color: var(--color-accent);">{cv.headline}</p>
+          <p class="muted" style="font-size: var(--text-base); line-height: 1.7;">{cv.summary}</p>
+        </div>
+
+        <aside class="editorial-card cv-contact">
+          <h2 class="cv-contact__title">{t.cv.contactHeading}</h2>
+          <ul class="cv-contact__list">
+            <li><span class="mono muted">LOC</span> <span>{cv.location}</span></li>
+            <li>
+              <span class="mono muted">MAIL</span>
+              <a href={`mailto:${cv.email}`}>{cv.email}</a>
+            </li>
+            <li>
+              <span class="mono muted">IN</span>
+              <a href={cv.linkedin} target="_blank" rel="noopener noreferrer">linkedin.com/in/pierangelosabatino</a>
+            </li>
+            <li>
+              <span class="mono muted">GH</span>
+              <a href={cv.github} target="_blank" rel="noopener noreferrer">github.com/D1776-2</a>
+            </li>
+          </ul>
+          <div class="cv-contact__actions">
+            <a
+              class="btn btn--primary"
+              href={pdfHref}
+              download={pdfFilename}
+              style="inline-size: 100%;"
+            >
+              <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
+                <polyline points="7 10 12 15 17 10" />
+                <line x1="12" y1="15" x2="12" y2="3" />
+              </svg>
+              <span>{t.cv.downloadPdfBtn}</span>
+            </a>
+            <a
+              class="cv-contact__alt-pdf mono"
+              href={otherPdfHref}
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              {t.cv.viewOtherPdf} ↗
+            </a>
+          </div>
+          <p class="muted" style="font-size: 0.74rem; line-height: 1.45;">{t.cv.privacyNote}</p>
+        </aside>
+      </header>
+
+      <section aria-labelledby="cv-experience" class="stack" style="--stack-gap: 1.5rem;">
+        <h2 id="cv-experience" class="cv-section-title">{t.cv.experienceHeading}</h2>
+        <div class="timeline">
+          {cv.experience.map((exp) => (
+            <article class="editorial-card timeline__item">
+              <div class="timeline__head">
+                <div>
+                  <h3 class="timeline__role">{exp.role}</h3>
+                  <p class="timeline__company">
+                    <strong>{exp.company}</strong> · <span class="muted">{exp.location}</span>
+                  </p>
+                </div>
+                <span class="pill-tag">{exp.period}</span>
+              </div>
+
+              <ul class="timeline__bullets">
+                {exp.highlights.map((item) => (
+                  <li>{item}</li>
+                ))}
+              </ul>
+
+              {exp.relatedSlugs && exp.relatedSlugs.length > 0 && (
+                <div class="timeline__links">
+                  <span class="mono muted" style="font-size: var(--text-xs);">{t.cv.linkedCasesLabel}:</span>
+                  <div style="display: flex; flex-wrap: wrap; gap: 0.45rem;">
+                    {exp.relatedSlugs.map((slug) => {
+                      const found = projectBySlug.get(slug);
+                      if (!found) return null;
+                      return (
+                        <a class="pill-tag" href={getLocalizedPath(locale, 'projects', slug)}>
+                          {found.data.title} →
+                        </a>
+                      );
+                    })}
+                  </div>
+                </div>
+              )}
+            </article>
+          ))}
+        </div>
+      </section>
+
+      <section aria-labelledby="cv-skills" class="stack" style="--stack-gap: 1.5rem;">
+        <h2 id="cv-skills" class="cv-section-title">{t.cv.skillsHeading}</h2>
+        <div class="skills-grid">
+          {cv.skills.map((group) => (
+            <div class="editorial-card stack" style="--stack-gap: 0.85rem;">
+              <h3 style="font-size: var(--text-base);">{group.category}</h3>
+              <div style="display: flex; flex-wrap: wrap; gap: 0.4rem;">
+                {group.items.map((item) => (
+                  <span class="pill-tag">{item}</span>
+                ))}
+              </div>
+            </div>
+          ))}
+        </div>
+      </section>
+
+      <section aria-labelledby="cv-education" class="stack" style="--stack-gap: 1.5rem;">
+        <h2 id="cv-education" class="cv-section-title">{t.cv.educationHeading}</h2>
+        <div class="edu-grid">
+          {cv.education.map((edu) => (
+            <article class="editorial-card stack" style="--stack-gap: 0.5rem;">
+              <span class="mono muted" style="font-size: var(--text-xs);">{edu.period}</span>
+              <h3 style="font-size: var(--text-lg);">{edu.title}</h3>
+              <p class="muted" style="font-size: var(--text-sm); font-weight: 550;">{edu.institution}</p>
+              {edu.details && <p class="muted" style="font-size: var(--text-sm);">{edu.details}</p>}
+            </article>
+          ))}
+
+          <article class="editorial-card stack" style="--stack-gap: 0.75rem;">
+            <span class="mono muted" style="font-size: var(--text-xs);">
+              {locale === 'it' ? 'CERTIFICAZIONI & LINGUE' : 'CERTIFICATIONS & LANGUAGES'}
+            </span>
+            <div style="display: flex; flex-wrap: wrap; gap: 0.4rem;">
+              {cv.certifications.map((cert) => (
+                <span class="pill-tag">{cert}</span>
+              ))}
+            </div>
+            <div style="display: flex; flex-wrap: wrap; gap: 0.4rem; padding-block-start: 0.35rem; border-block-start: 1px solid var(--color-border);">
+              {cv.languages.map((lang) => (
+                <span class="pill-tag">{lang}</span>
+              ))}
+            </div>
+          </article>
+        </div>
+      </section>
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .cv-head {
+    display: grid;
+    grid-template-columns: minmax(0, 1.45fr) minmax(0, 0.75fr);
+    gap: var(--space-8);
+    align-items: start;
+  }
+
+  .cv-contact {
+    display: grid;
+    gap: var(--space-4);
+  }
+
+  .cv-contact__title {
+    font-size: var(--text-sm);
+    font-family: var(--font-mono);
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    color: var(--color-accent);
+  }
+
+  .cv-contact__list {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    gap: 0.65rem;
+    font-size: var(--text-sm);
+  }
+
+  .cv-contact__list li {
+    display: grid;
+    grid-template-columns: 3.1rem minmax(0, 1fr);
+    gap: 0.5rem;
+    align-items: baseline;
+    word-break: break-word;
+  }
+
+  .cv-contact__actions {
+    display: grid;
+    gap: 0.55rem;
+    margin-block-start: 0.35rem;
+  }
+
+  .cv-contact__alt-pdf {
+    font-size: var(--text-xs);
+    color: var(--color-ink-muted);
+    justify-self: center;
+  }
+
+  .cv-section-title {
+    font-size: var(--text-2xl);
+    padding-block-end: var(--space-3);
+    border-block-end: 1px solid var(--color-border);
+  }
+
+  .timeline {
+    display: grid;
+    gap: var(--space-5);
+  }
+
+  .timeline__item {
+    display: grid;
+    gap: var(--space-4);
+  }
+
+  .timeline__head {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: var(--space-3);
+  }
+
+  .timeline__role {
+    font-size: var(--text-xl);
+  }
+
+  .timeline__company {
+    font-size: var(--text-sm);
+    margin-block-start: 0.2rem;
+  }
+
+  .timeline__bullets {
+    margin: 0;
+    padding-inline-start: 1.25rem;
+    display: grid;
+    gap: 0.55rem;
+    font-size: var(--text-sm);
+    color: var(--color-ink-muted);
+    line-height: 1.65;
+  }
+
+  .timeline__links {
+    display: grid;
+    gap: 0.5rem;
+    padding-block-start: var(--space-4);
+    border-block-start: 1px solid var(--color-border);
+  }
+
+  .skills-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: var(--space-5);
+  }
+
+  .edu-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: var(--space-5);
+  }
+
+  @media (max-width: 58rem) {
+    .cv-head,
+    .skills-grid,
+    .edu-grid {
+      grid-template-columns: 1fr;
+    }
+  }
+
+  @media print {
+    :global(.site-header),
+    :global(.site-footer),
+    :global(.scroll-progress),
+    .cv-contact__actions {
+      display: none !important;
+    }
+
+    :global(body) {
+      background: white !important;
+      color: black !important;
+    }
+
+    .editorial-card {
+      break-inside: avoid;
+      border-color: #d4d4d8 !important;
+      box-shadow: none !important;
+    }
+  }
+</style>

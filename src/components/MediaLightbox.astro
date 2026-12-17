@@ -1,0 +1,153 @@
+---
+import { UI, type Locale } from '../i18n/ui';
+
+interface Props {
+  locale: Locale;
+}
+
+const { locale } = Astro.props;
+const t = UI[locale];
+---
+
+<dialog
+  id="media-lightbox"
+  class="media-lightbox"
+  closedby="any"
+  aria-labelledby="media-lightbox-title"
+>
+  <div class="media-lightbox__frame glass-panel">
+    <div class="media-lightbox__head">
+      <h1 id="media-lightbox-title" class="media-lightbox__title"></h1>
+      <button
+        type="button"
+        class="glass-control"
+        data-lightbox-close
+        aria-label={t.projects.lightboxClose}
+      >
+        <span class="mono" style="font-size: var(--text-xs);">{t.projects.lightboxClose}</span>
+        <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+          <path d="M18 6 6 18M6 6l12 12" />
+        </svg>
+      </button>
+    </div>
+
+    <div class="media-lightbox__body" id="media-lightbox-body"></div>
+
+    <div class="media-lightbox__caption" id="media-lightbox-caption" hidden></div>
+  </div>
+</dialog>
+
+<script>
+  const dialog = document.getElementById('media-lightbox') as HTMLDialogElement | null;
+  const titleEl = document.getElementById('media-lightbox-title');
+  const bodyEl = document.getElementById('media-lightbox-body');
+  const captionEl = document.getElementById('media-lightbox-caption');
+
+  let supportsDisplayTransition: boolean | undefined;
+  function canTransitionDisplay(): boolean {
+    if (supportsDisplayTransition !== undefined) return supportsDisplayTransition;
+    if (!window.CSS?.supports?.('transition-behavior', 'allow-discrete') || !document.body) {
+      return false;
+    }
+    const probe = document.createElement('div');
+    probe.style.cssText = 'transition: display 1s allow-discrete !important; display: block;';
+    document.body.appendChild(probe);
+    getComputedStyle(probe).display;
+    probe.style.display = 'none';
+    supportsDisplayTransition = getComputedStyle(probe).display === 'block';
+    probe.remove();
+    return supportsDisplayTransition;
+  }
+
+  function supportsTopLayerExit(): boolean {
+    return Boolean(window.CSS?.supports?.('overlay', 'auto') && canTransitionDisplay());
+  }
+
+  async function closeLightbox() {
+    if (!dialog || !dialog.open) return;
+    if (!supportsTopLayerExit()) {
+      dialog.setAttribute('data-closing', '');
+      const animations = dialog.getAnimations({ subtree: true });
+      if (animations.length > 0) {
+        await Promise.race([
+          Promise.allSettled(animations.map((a) => a.finished)),
+          new Promise((r) => setTimeout(r, 400)),
+        ]);
+      }
+      if (!dialog.hasAttribute('data-closing')) return;
+      dialog.removeAttribute('data-closing');
+    }
+    dialog.close();
+  }
+
+  if (dialog && titleEl && bodyEl && captionEl) {
+    dialog.addEventListener('cancel', (event) => {
+      event.preventDefault();
+      closeLightbox();
+    });
+
+    dialog.addEventListener('close', () => {
+      bodyEl.querySelectorAll('video').forEach((v) => v.pause());
+      dialog.returnValue = '';
+    });
+
+    dialog.querySelector('[data-lightbox-close]')?.addEventListener('click', () => {
+      closeLightbox();
+    });
+
+    // Fallback light-dismiss for browsers without closedby="any"
+    if (!('closedBy' in HTMLDialogElement.prototype)) {
+      const isOutside = (e: PointerEvent) => {
+        const frame = dialog.querySelector('.media-lightbox__frame');
+        const r = (frame ?? dialog).getBoundingClientRect();
+        return e.clientX < r.left || e.clientX > r.right || e.clientY < r.top || e.clientY > r.bottom;
+      };
+      let pressedOutside = false;
+      dialog.addEventListener('pointerdown', (e) => {
+        pressedOutside = isOutside(e);
+      });
+      dialog.addEventListener('pointerup', (e) => {
+        if (pressedOutside && isOutside(e)) closeLightbox();
+      });
+    }
+
+    document.addEventListener('click', (event) => {
+      const trigger = (event.target as HTMLElement | null)?.closest<HTMLElement>('[data-lightbox-src]');
+      if (!trigger) return;
+
+      const src = trigger.dataset.lightboxSrc;
+      const kind = trigger.dataset.lightboxKind ?? 'image';
+      const alt = trigger.dataset.lightboxAlt ?? '';
+      const title = trigger.dataset.lightboxTitle ?? alt;
+      const caption = trigger.dataset.lightboxCaption ?? '';
+      if (!src) return;
+
+      titleEl.textContent = title;
+      bodyEl.innerHTML = '';
+
+      if (kind === 'video') {
+        const video = document.createElement('video');
+        video.src = src;
+        video.controls = true;
+        video.playsInline = true;
+        video.autoplay = true;
+        bodyEl.appendChild(video);
+      } else {
+        const img = document.createElement('img');
+        img.src = src;
+        img.alt = alt;
+        bodyEl.appendChild(img);
+      }
+
+      if (caption) {
+        captionEl.textContent = caption;
+        captionEl.hidden = false;
+      } else {
+        captionEl.textContent = '';
+        captionEl.hidden = true;
+      }
+
+      dialog.showModal();
+    });
+  }
+</script>

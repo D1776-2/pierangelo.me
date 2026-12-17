@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 750" fill="none">
+  <rect width="1200" height="750" fill="#0F1523"/>
+  <defs>
+    <radialGradient id="glow1" cx="52%" cy="46%" r="50%">
+      <stop offset="0%" stop-color="#3B82F6" stop-opacity="0.34"/>
+      <stop offset="100%" stop-color="#0F1523" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <rect width="1200" height="750" fill="url(#glow1)"/>
+  <g stroke="#60A5FA" stroke-width="2.5" stroke-linejoin="round">
+    <polygon points="600,150 860,280 600,410 340,280" fill="#1D4ED8" fill-opacity="0.16"/>
+    <polygon points="340,280 600,410 600,590 340,460" fill="#2563EB" fill-opacity="0.12"/>
+    <polygon points="860,280 600,410 600,590 860,460" fill="#3B82F6" fill-opacity="0.08"/>
+    <line x1="470" y1="215" x2="730" y2="345" stroke-dasharray="6 6" opacity="0.7"/>
+    <line x1="730" y1="215" x2="470" y2="345" stroke-dasharray="6 6" opacity="0.7"/>
+    <line x1="470" y1="345" x2="470" y2="525" opacity="0.75"/>
+    <line x1="730" y1="345" x2="730" y2="525" opacity="0.75"/>
+  </g>
+  <rect x="86" y="76" width="356" height="122" rx="18" fill="#182236" fill-opacity="0.82" stroke="#93C5FD" stroke-opacity="0.38"/>
+  <text x="114" y="114" fill="#93C5FD" font-family="monospace" font-size="14" letter-spacing="1.4">RELEASE v64 // WEBGL · STEP BREP</text>
+  <text x="114" y="150" fill="#F8FAFC" font-family="system-ui, sans-serif" font-size="22" font-weight="600">94 Variants · 382 Tests</text>
+  <text x="114" y="178" fill="#94A3B8" font-family="monospace" font-size="13">AES-256-GCM · Security Audit v63</text>
+  <rect x="786" y="538" width="328" height="118" rx="18" fill="#182236" fill-opacity="0.82" stroke="#A78BFA" stroke-opacity="0.4"/>
+  <text x="814" y="576" fill="#C4B5FD" font-family="monospace" font-size="13">BROWSER AI + MANUALS MODULE</text>
+  <text x="814" y="610" fill="#F8FAFC" font-family="system-ui, sans-serif" font-size="20" font-weight="600">Parametric CPQ Platform</text>
+  <text x="814" y="636" fill="#94A3B8" font-family="monospace" font-size="12">RESERVED AREA · DESKTOP/MOBILE QA</text>
+</svg>

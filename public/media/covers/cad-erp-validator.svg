@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 750" fill="none">
+  <rect width="1200" height="750" fill="#0E1719"/>
+  <defs>
+    <radialGradient id="glow3" cx="55%" cy="45%" r="50%">
+      <stop offset="0%" stop-color="#10B981" stop-opacity="0.28"/>
+      <stop offset="100%" stop-color="#0E1719" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <rect width="1200" height="750" fill="url(#glow3)"/>
+  <rect x="120" y="110" width="960" height="530" rx="22" fill="#132124" fill-opacity="0.92" stroke="#34D399" stroke-opacity="0.35"/>
+  <rect x="120" y="110" width="960" height="62" rx="22" fill="#182C30"/>
+  <text x="160" y="148" fill="#6EE7B7" font-family="monospace" font-size="15">v0.3.4 // CAD → ERP → CAM CUTTING · 119 XML RULES · SHA-256</text>
+  <text x="160" y="232" fill="#F8FAFC" font-family="system-ui, sans-serif" font-size="34" font-weight="700">162 Auto Tests · Zero Delta</text>
+  <text x="160" y="272" fill="#94A3B8" font-family="monospace" font-size="15">iLogic/VB.NET · Python/openpyxl · SheetJS v2.5 · Isometric PDF Summary</text>
+  <g font-family="monospace" font-size="15">
+    <rect x="160" y="316" width="880" height="58" rx="12" fill="#192E32" stroke="#34D399" stroke-opacity="0.28"/>
+    <text x="188" y="351" fill="#6EE7B7">[PASS]</text>
+    <text x="272" y="351" fill="#E2E8F0">CAD Pilot: 182 occurrences · 240 constraints · 12,246 solid pairs</text>
+    <text x="900" y="351" fill="#94A3B8">Δ = 0</text>
+
+    <rect x="160" y="394" width="880" height="58" rx="12" fill="#192E32" stroke="#34D399" stroke-opacity="0.28"/>
+    <text x="188" y="429" fill="#6EE7B7">[PASS]</text>
+    <text x="272" y="429" fill="#E2E8F0">ERP → CAM Tube Cutting reconciliation (2 real production orders)</text>
+    <text x="872" y="429" fill="#94A3B8">1,212 pcs</text>
+
+    <rect x="160" y="472" width="880" height="58" rx="12" fill="#192E32" stroke="#34D399" stroke-opacity="0.28"/>
+    <text x="188" y="507" fill="#6EE7B7">[SAFE]</text>
+    <text x="272" y="507" fill="#E2E8F0">11/11 simulated data mutations intercepted + 2 critical CAD defects</text>
+    <text x="886" y="507" fill="#94A3B8">SHA-256</text>
+  </g>
+</svg>
